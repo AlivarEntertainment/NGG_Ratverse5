@@ -20,7 +20,7 @@ public class QuestTaker : MonoBehaviour
     }
     public void OnMinigameDone(int gettedId)
     {
-        AllQuests[gettedId].SetActive(true);
+        AllQuests[gettedId].SetActive(!AllQuests[gettedId].activeSelf);
         canvasControls.CoinCount += TargetPrice[gettedId];
         canvasControls.UpdateCoins();
     }

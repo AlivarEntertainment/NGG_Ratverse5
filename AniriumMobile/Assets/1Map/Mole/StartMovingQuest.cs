@@ -15,7 +15,7 @@ public class StartMovingQuest : MonoBehaviour
         if(QuestTook)
         {   
             Debug.Log("Quest1212");
-            if(PlayerCont.totalDistance >= 2000.0f)
+            if(PlayerCont.totalDistance >= 400.0f)
             {
                 Debug.Log("QuestDone");
                 PlayerCont.Travelling = false;

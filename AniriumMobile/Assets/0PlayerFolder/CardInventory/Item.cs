@@ -9,13 +9,14 @@ public class Item : NetworkBehaviour
     public int _itemId;
     public string ItemName;
     public TestSystem Tester;
-
+    
     public Item[] nextState;
     
     public void Start()
     {
         Tester = GameObject.Find("CardsAndItems").GetComponent<TestSystem>();
         IItemIdentity = GetComponent<NetworkIdentity>();
+
        // IItemIdentity.HadAuthority = true;
         //IItemIdentity.
         //OnStartAuthority();

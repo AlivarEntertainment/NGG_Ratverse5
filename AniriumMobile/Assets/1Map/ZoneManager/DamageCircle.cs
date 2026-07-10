@@ -10,6 +10,7 @@ public struct ZoneData
 }
 public class DamageCircle : NetworkBehaviour
 {   
+    
    [SyncVar(hook = nameof(OnTargetChanged))] 
     public NetworkIdentity targetNetworkIdentity; // Синхронизируем NetworkIdentity
     
@@ -28,6 +29,7 @@ public class DamageCircle : NetworkBehaviour
     public Transform bottomTransform;
     public Transform leftTransform;
     [Header("CircleParametrs")]
+    
     private Vector3 circlePosition;
     private Vector3 circleSize;
     private Vector3 targetCircleSize;
@@ -36,7 +38,7 @@ public class DamageCircle : NetworkBehaviour
     public float ShrinkTimer;
     public void Awake()
     {   
-        circleShrinkSpeed = 2;
+        circleShrinkSpeed = 0.2f;
         instance = this;
         //topTransform = transform.Find("Top");
         targetCircleTransform = transform.Find("TargetZone(Clone)");
@@ -51,6 +53,7 @@ public class DamageCircle : NetworkBehaviour
     }
     private void Update()
     {   
+        
         if(targetCircleTransform == null)
         {
             targetCircleTransform = targetNetworkIdentity.transform;
@@ -103,7 +106,7 @@ public class DamageCircle : NetworkBehaviour
         
         Vector3 generatedTargetPosition = circlePosition + new Vector3(Random.Range(-ShrinkSizeAmount, ShrinkSizeAmount), Random.Range(-ShrinkSizeAmount, ShrinkSizeAmount));
 
-        ShrinkTimer = 7f;
+        ShrinkTimer = 15f;
         targetCircleTransform.position =  generatedTargetPosition;
         targetCircleTransform.localScale =  generatedTargetCircleSize;
 
@@ -120,7 +123,7 @@ public class DamageCircle : NetworkBehaviour
         //this.ShrinkTimer = 7f;
         targetCircleTransform.position =  targetCircle;
         targetCircleTransform.localScale =  targetSize;
-        ShrinkTimer = 7f;
+        ShrinkTimer = 15f;
         targetCirclePosition = targetCircle;
         targetCircleSize = targetSize;
         Debug.Log("Client- GENERATETARGET");
@@ -135,6 +138,7 @@ public class DamageCircle : NetworkBehaviour
     [Server]
     public void SetCircleSize(Vector3 pos, Vector2 size)
     {
+        if (!NetworkServer.active) return;
         syncedZoneData = new ZoneData { position = pos, size = size };
         UpdateVisuals(pos, size);
     }

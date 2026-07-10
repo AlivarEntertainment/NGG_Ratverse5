@@ -8,7 +8,7 @@ using Mirror;
 public class Card : NetworkBehaviour
 {   
    
-
+    public GameObject PlayerObj;
     [Header("CardBase")]
     [SerializeField] private TMP_Text _title;
     [SerializeField] private TMP_Text _description;
@@ -73,6 +73,7 @@ public class Card : NetworkBehaviour
     public void Start()
     {
         SelfObject = this.gameObject;
+        PlayerObj = NetworkClient.localPlayer.gameObject;
     }
     private void OnMouseEnter()
     {
@@ -118,8 +119,19 @@ public class Card : NetworkBehaviour
     private void OnMouseUp()
     {   
         Camera cam = Camera.main;
-        Vector3 topCenterWorld = cam.ScreenToWorldPoint(new Vector3(Screen.width / 2f, Screen.height, cam.nearClipPlane));
-        DropZone = (topCenterWorld.y / 3) * 2;
+        //Vector3 topCenterWorld = cam.ScreenToWorldPoint(new Vector3(Screen.width / 2f, Screen.height, cam.nearClipPlane));
+        
+        if(card_CurrendID >= 7)
+        {
+            //DropAndCreate();
+            DropZone = PlayerObj.transform.position.y - 3f;
+            Debug.Log("Potion");
+        }
+        else if(card_CurrendID < 7)
+        {
+            DropZone = PlayerObj.transform.position.y + 1f;
+            Debug.Log(" NOT Potion");
+        }
         if(InChangePos)
         {
             Setup(_data.nextState, null);
