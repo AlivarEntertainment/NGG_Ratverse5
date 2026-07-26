@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      images-9-Photoroom_0: -693423814563548869
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

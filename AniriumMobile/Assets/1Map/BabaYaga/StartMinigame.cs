@@ -27,6 +27,7 @@ public class EnterBabaYaga : MonoBehaviour
     {
         PlayerCont = NetworkClient.localPlayer.gameObject.GetComponent<PlayerMovement>();
         PlayerCont.gameObject.GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.None;
+        PlayerCont.gameObject.GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeRotation;
         PlayerCont.rb.gravityScale = 0f;
         PlayerCont._hand.gameObject.SetActive(true);
         PlayerCont.CanvasHead.JoystickFix.gameObject.SetActive(true);

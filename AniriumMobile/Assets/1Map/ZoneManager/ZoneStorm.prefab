@@ -49,6 +49,8 @@ SpriteRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -140,6 +142,38 @@ MonoBehaviour:
   syncInterval: 0
   targetNetworkIdentity: {fileID: 0}
   targetCircleTransform: {fileID: 0}
+  zoneSizes:
+  - 150
+  - 120
+  - 90
+  - 80
+  - 70
+  - 60
+  - 35
+  - 10
+  zoneWaitTimes:
+  - 40
+  - 35
+  - 30
+  - 25
+  - 20
+  - 20
+  - 10
+  - 5
+  zoneShrinkDurations:
+  - 30
+  - 30
+  - 30
+  - 25
+  - 20
+  - 20
+  - 10
+  - 5
+  preGameDuration: 40
+  mapRadius: 50
+  currentZoneIndex: -1
+  timeUntilNextEvent: 0
+  phaseInt: 0
   circleTransform: {fileID: 4679339800334551434}
   topTransform: {fileID: 1832230785130143486}
   rightTransform: {fileID: 5598650107891035435}
@@ -147,6 +181,9 @@ MonoBehaviour:
   leftTransform: {fileID: 6946300181762299515}
   circleShrinkSpeed: 0
   ShrinkTimer: 0
+  phaseTimer: 0
+  isPreGame: 1
+  allZonesDone: 0
 --- !u!210 &8754162713054080049
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -225,6 +262,8 @@ SpriteRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -309,6 +348,8 @@ SpriteRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -393,6 +434,8 @@ SpriteRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -477,6 +520,8 @@ SpriteRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:

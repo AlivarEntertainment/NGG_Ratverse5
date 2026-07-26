@@ -13,6 +13,8 @@ public class ZoneSpawner : NetworkBehaviour {
     public void Start()
     {
        // CMD_SetTarget(instance, target, ZonePos);
+       //damageCircle.enabled = false;
+       //Invoke("EnableZoner_Client", 10f);
     }
     public void FixedUpdate()
     {
@@ -20,6 +22,14 @@ public class ZoneSpawner : NetworkBehaviour {
         {   
             damageCircle = transform.Find("ZoneStorm(Clone)").GetComponent<DamageCircle>();
             target = GameObject.FindWithTag("Target");
+            
         }
     }
+    
+    public void enableZone()
+    {
+       // damageCircle.enabled = true;
+        
+    }
+    
 }

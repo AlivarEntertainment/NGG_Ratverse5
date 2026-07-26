@@ -1,3 +1,4 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,17 +11,36 @@ public struct ZoneData
 }
 public class DamageCircle : NetworkBehaviour
 {   
-    
    [SyncVar(hook = nameof(OnTargetChanged))] 
     public NetworkIdentity targetNetworkIdentity; // Синхронизируем NetworkIdentity
     
      [Header("Sync")]
     [SyncVar(hook = nameof(OnZoneDataChanged))] 
     public ZoneData syncedZoneData;
+
+    [SyncVar(hook = nameof(OnTargetZoneChanged))]
+    private ZoneData targetZoneData;
+
     [Header("References")]
     public Transform targetCircleTransform;
-
     private static DamageCircle instance;
+
+
+
+   // ------------------- Настройки зоны (задаются в инспекторе) -------------------
+    [Header("Zone Settings")]
+    public float[] zoneSizes;                // 8 значений — размеры целевых кругов (scale.x = scale.y)
+    public float[] zoneWaitTimes;            // 8 значений — время ожидания перед сужением (сек)
+    public float[] zoneShrinkDurations;      // 8 значений — длительность сужения (сек)
+    public float preGameDuration = 40f;      // длительность подготовительной фазы
+    public float mapRadius = 150f;           // радиус игровой карты (для генерации позиций)
+
+    [Header("Current State (readonly)")]
+    [SyncVar(hook = nameof(OnZoneIndexChanged))] public int currentZoneIndex = -1;
+    [SyncVar] public float timeUntilNextEvent;   // время до смены фазы (Wait или Shrink)
+    [SyncVar] public int phaseInt;               // 0=PreGame, 1=Wait, 2=Shrink, 3=Done
+
+
 
     [Header("Sides")]
     public Transform circleTransform;
@@ -29,16 +49,28 @@ public class DamageCircle : NetworkBehaviour
     public Transform bottomTransform;
     public Transform leftTransform;
     [Header("CircleParametrs")]
-    
     private Vector3 circlePosition;
     private Vector3 circleSize;
-    private Vector3 targetCircleSize;
-    private Vector3 targetCirclePosition;
+    public Vector3 targetCircleSize;
+    public Vector3 targetCirclePosition;
     public float circleShrinkSpeed;
-    public float ShrinkTimer;
+    public float ShrinkTimer = 15;
+
+
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Нейросетная фигняя
+    private Vector3 currentPosition;
+    private Vector2 currentSize;
+    public Vector3 targetPosition;
+    public Vector2 targetSize;
+    private Vector3 startPosition;    // для интерполяции при сужении
+    private Vector2 startSize;
+    public float phaseTimer;
+    public bool isPreGame = true;
+    public bool allZonesDone = false;
+    public const int MOVING_ZONE_THRESHOLD = 5; //начиная с этого индекса зона движется за пределы
     public void Awake()
     {   
-        circleShrinkSpeed = 0.2f;
+        circleShrinkSpeed = 2;
         instance = this;
         //topTransform = transform.Find("Top");
         targetCircleTransform = transform.Find("TargetZone(Clone)");
@@ -53,7 +85,6 @@ public class DamageCircle : NetworkBehaviour
     }
     private void Update()
     {   
-        
         if(targetCircleTransform == null)
         {
             targetCircleTransform = targetNetworkIdentity.transform;
@@ -128,17 +159,34 @@ public class DamageCircle : NetworkBehaviour
         targetCircleSize = targetSize;
         Debug.Log("Client- GENERATETARGET");
     }
-   void OnZoneDataChanged(ZoneData oldData, ZoneData newData)
+    // ------------------- Хуки SyncVar -------------------
+    private void OnZoneDataChanged(ZoneData oldData, ZoneData newData)
     {
         if (isServer) return;
-       // Debug.Log($"[CLIENT] Данные зоны обновлены: {newData.position}, {newData.size}");
         UpdateVisuals(newData.position, newData.size);
     }
+
+    private void OnZoneIndexChanged(int oldIndex, int newIndex)
+    {
+        // Можно использовать для обновления UI
+    }
+    private void OnTargetZoneChanged(ZoneData oldData, ZoneData newData)
+    {
+        // Обновляем целевой круг на всех клиентах (и на сервере тоже, но там уже обновлено)
+        if (targetCircleTransform != null)
+        {
+            targetCircleTransform.position = newData.position;
+            targetCircleTransform.localScale = newData.size;
+        }
+    }
+
+
 
     [Server]
     public void SetCircleSize(Vector3 pos, Vector2 size)
     {
-        if (!NetworkServer.active) return;
+        currentPosition = pos;
+        currentSize = size;
         syncedZoneData = new ZoneData { position = pos, size = size };
         UpdateVisuals(pos, size);
     }
