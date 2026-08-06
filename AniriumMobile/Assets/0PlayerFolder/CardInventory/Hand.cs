@@ -15,13 +15,32 @@ public class Hand : MonoBehaviour
     public Transform CardClosePos;
     public Vector3 Finalo;
     public DeckLayer deckLayer;
-
+    
     public bool IsOpen;
     public TestSystem testSystem;
-    
-    public void CloseDeck()
+
+    [Header("Buttons")]
+    public UIControlls uIControlls;
+    public GameObject DeckBut;
+    public GameObject MoveBut;
+    public void OpenDeck()
     {   
         if(IsOpen)
+        {
+            Debug.Log("BAAAAAAAAAAAAAAAAD");
+            uIControlls.FixHand();
+        }
+        else
+        {
+            uIControlls.JoystickFix.gameObject.SetActive(false);
+            IsOpen = true;
+            DeckBut.gameObject.transform.DOScale(DeckBut.gameObject.transform.localScale.x * 1.3f, 0.5f);
+            MoveBut.gameObject.transform.DOScale(MoveBut.gameObject.transform.localScale.x / 1.3f, 0.5f);
+            StartCoroutine(UpdateCardPositions());
+            uIControlls.FixHand();
+        }
+       
+        /*if(IsOpen)
         {
             StartCoroutine(CloseCardDeck());
             IsOpen = false;
@@ -30,7 +49,26 @@ public class Hand : MonoBehaviour
         {
             StartCoroutine(UpdateCardPositions());
             IsOpen = true;
+        }*/
+    }
+    public void OpenMovement()
+    {   
+        if(IsOpen)
+        {   
+            uIControlls.JoystickFix.gameObject.SetActive(true);
+            IsOpen = false;
+            DeckBut.gameObject.transform.DOScale(DeckBut.gameObject.transform.localScale.x / 1.3f, 0.5f);
+            MoveBut.gameObject.transform.DOScale(MoveBut.gameObject.transform.localScale.x * 1.3f, 0.5f);
+            StartCoroutine(CloseCardDeck());
+            uIControlls.FixHand();
+            
         }
+        else
+        {
+            Debug.Log("BAAAAAAAAAAAAAAAAD");
+            uIControlls.FixHand();
+        }
+        
     }
     public IEnumerator AddCard(Card card)
     {
@@ -68,7 +106,8 @@ public class Hand : MonoBehaviour
         yield return new WaitForSeconds(_slideDuration);
     }
     public IEnumerator CloseCardDeck()
-    {
+    {   
+        if(_cards.Count == 0) yield break;
         for(int i = 0; i < _cards.Count - 1; i++)
         {
             //float pos = firstCardPosition + i * cardSpacing;

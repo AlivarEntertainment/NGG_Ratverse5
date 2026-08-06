@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 public class UIControlls : MonoBehaviour
 {
-    public FixedJoystick JoystickFix;
+    public DynamicJoystick JoystickFix;
     public TextMeshProUGUI CoinText;
     public int CoinCount;
     public Hand hand;
@@ -31,5 +31,10 @@ public class UIControlls : MonoBehaviour
     public void UpdateCoins()
     {
         CoinText.text = CoinCount.ToString();
+        hand.gameObject.SetActive(true);
+    }
+    public void FixHand()
+    {
+         hand.gameObject.SetActive(true);
     }
 }

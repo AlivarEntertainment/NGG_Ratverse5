@@ -17,7 +17,7 @@ public class PlayerMovement : NetworkBehaviour //ЭТО МОБИЛЬНЫЙ ИГ�
     public TextMeshPro PlayerText;
     public float moveSpeed = 5f;
     public Rigidbody2D rb;
-    public FixedJoystick Joystick;
+    public DynamicJoystick Joystick;
     public CinemachineVirtualCamera virtualCamera;
     public UIControlls CanvasHead;
     public GameObject CameraHandler;
@@ -27,9 +27,10 @@ public class PlayerMovement : NetworkBehaviour //ЭТО МОБИЛЬНЫЙ ИГ�
     [Space]
     [Header("Animation")]
     public Animator animator;
+    public NetworkAnimator networkAnimator;
     public bool facingRight;
     public bool Travelling;
-    public GameObject FishingRod;
+    //public GameObject FishingRod;
     public CreateFromPlayer createFromPlayer;
     public override void OnStartClient()
     {
@@ -37,6 +38,8 @@ public class PlayerMovement : NetworkBehaviour //ЭТО МОБИЛЬНЫЙ ИГ�
         if(isLocalPlayer)
         {   
             dataId = ConnectionData.Instance.Color;
+            //animator = this.transform.Find("RatBody").GetComponent<Animator>();
+            //this.GetComponent<NetworkAnimator>().animator = animator;
             //CmdSendNumber(dataId);
         }
         StartCoroutine(ChildSetup());
@@ -81,6 +84,7 @@ public class PlayerMovement : NetworkBehaviour //ЭТО МОБИЛЬНЫЙ ИГ�
     }
     public void Start()
     {   
+
         CanvasHead = GameObject.Find("Canvas").GetComponent<UIControlls>();
         Joystick = CanvasHead.JoystickFix;
         if(isLocalPlayer) 
@@ -90,7 +94,9 @@ public class PlayerMovement : NetworkBehaviour //ЭТО МОБИЛЬНЫЙ ИГ�
             virtualCamera = GameObject.Find("Virtual Camera").GetComponent<CinemachineVirtualCamera>();
             virtualCamera.Follow = this.gameObject.transform;
             _hand = CanvasHead.hand;
+            animator = GetComponentInChildren<Animator>();
         }
+        animator = GetComponentInChildren<Animator>();
         /*animator = this.transform.Find("RatBody").GetComponent<Animator>();
         this.GetComponent<NetworkAnimator>().animator = animator;
         oldPos = transform.position;*/
@@ -99,7 +105,27 @@ public class PlayerMovement : NetworkBehaviour //ЭТО МОБИЛЬНЫЙ ИГ�
         //virtualCamera.Follow = this.gameObject.transform;
     }
     void FixedUpdate()
-    {
+    {   
+        
+        if(animator == null)
+        {
+                if(dataId == 0)
+                {
+                    animator = transform.Find("0Player1_Purple(Clone)").GetComponent<Animator>();
+                }
+                if(dataId == 1)
+                {
+                    animator = transform.Find("1Player1Yellow(Clone)").GetComponent<Animator>();
+                }
+                if(dataId == 2)
+                {
+                    animator = transform.Find("2Player1Blue(Clone)").GetComponent<Animator>();
+                }
+                if(dataId == 3)
+                {
+                    animator = transform.Find("3Player1Wood(Clone)").GetComponent<Animator>();
+                }
+        }
         if (!isLocalPlayer || !isOwned) return;
         if(Travelling == true)
         {
@@ -110,6 +136,7 @@ public class PlayerMovement : NetworkBehaviour //ЭТО МОБИЛЬНЫЙ ИГ�
             Joystick.Vertical
         ).normalized;
 
+        
         rb.MovePosition(rb.position + input * moveSpeed * Time.deltaTime);
         if (Joystick.Horizontal > 0 && !facingRight)
         {
@@ -122,10 +149,12 @@ public class PlayerMovement : NetworkBehaviour //ЭТО МОБИЛЬНЫЙ ИГ�
         if(Joystick.Horizontal != 0 || Joystick.Vertical != 0)
         {
             animator.SetBool("IsRunning", true);
+            
         }
         else
         {
             animator.SetBool("IsRunning", false);
+           
         }
         //Debug.Log($"[PLAYER] Движение: {rb.position}");
     }
@@ -174,8 +203,24 @@ public class PlayerMovement : NetworkBehaviour //ЭТО МОБИЛЬНЫЙ ИГ�
         NetworkServer.Spawn(PlayerObject, this.gameObject);
         Debug.Log(PlayerObject.name);
         PlayerObject.GetComponent<NetworkParentSync>().SetParent(this.gameObject);
-        animator = PlayerObject.transform.Find("RatBody").GetComponent<Animator>();
-        this.GetComponent<NetworkAnimator>().animator = animator;
+        if(dataId == 0)
+        {
+            animator = transform.Find("0Player1_Purple(Clone)").GetComponent<Animator>();
+        }
+        if(dataId == 1)
+        {
+            animator = transform.Find("1Player1Yellow(Clone)").GetComponent<Animator>();
+        }
+        if(dataId == 2)
+        {
+            animator = transform.Find("2Player1Blue(Clone)").GetComponent<Animator>();
+        }
+        if(dataId == 3)
+        {
+            animator = transform.Find("3Player1Wood(Clone)").GetComponent<Animator>();
+        }
+        //networkAnimator = transform.Find("0Player1_Purple(Clone)").GetComponent<NetworkAnimator>();
+        //this.GetComponent<NetworkAnimator>().animator = animator;
         RpcSetup_Client(PlayerObject);
     }
     [ClientRpc]
@@ -186,8 +231,10 @@ public class PlayerMovement : NetworkBehaviour //ЭТО МОБИЛЬНЫЙ ИГ�
         //Spawned.GetComponent<NetworkParentSync>().SetParent(this.gameObject);
         SpawnedObj = Spawned;
         Debug.Log(Spawned.name + "13");
-        animator = Spawned.transform.Find("RatBody").GetComponent<Animator>();
-        this.GetComponent<NetworkAnimator>().animator = animator;
+        //animator = transform.Find("0Player1_Purple").GetComponent<Animator>();
+        //animator = transform.Find("0Player1_Purple(Clone)").GetComponent<Animator>();
+        //this.GetComponent<NetworkAnimator>().animator = animator;
+        //networkAnimator = transform.Find("0Player1_Purple(Clone)").GetComponent<NetworkAnimator>();
         PlayerText.text = CanvasHead.Player_Name;
     }
 
@@ -203,15 +250,20 @@ public class PlayerMovement : NetworkBehaviour //ЭТО МОБИЛЬНЫЙ ИГ�
         else
         {   
             Debug.Log("Servereeeerr");
+            //animator = GetComponentInChildren<Animator>();
+            //this.GetComponent<NetworkAnimator>().enabled = true;
+            //this.GetComponent<NetworkAnimator>().animator = animator;
             RpcUpdateChild_Client();
         }
     }
-   [ClientRpc]
+    [ClientRpc]
      public void RpcUpdateChild_Client()
     {   
         if (!NetworkServer.active) return;
         NetworkParentSync parentSynct = GetComponentInChildren<NetworkParentSync>();
-
+        //animator = GetComponentInChildren<Animator>();
+        //this.GetComponent<NetworkAnimator>().enabled = true;
+        //this.GetComponent<NetworkAnimator>().animator = animator;
         if(parentSynct != null)
         {
             parentSynct.SetParent(this.gameObject);

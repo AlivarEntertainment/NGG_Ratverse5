@@ -8,6 +8,7 @@ public class MoveObjectWithScrollbar : MonoBehaviour
 {
     [Header("Ссылки")]
     [Tooltip("Скролбар, значение которого управляет положением")]
+    //public GameObject ScrollActivator;
     public GameObject ScrollObject;
     public Scrollbar scrollbar;
 

@@ -12,8 +12,9 @@ public class CigarBlower : MonoBehaviour
     public GameObject CigarFlame;
     public GameObject CigarSmoke;
     public int CigarHP = 90;
-
-
+    [Header("Дебагинг")]
+    public TextMeshPro HealthText;
+    public TextMeshPro BlowPowerText;
 
     [Header("Параметры покачивания")]
     [Tooltip("Максимальное смещение от начальной позиции (влево/вправо)")]
@@ -39,14 +40,20 @@ public class CigarBlower : MonoBehaviour
 
     private float currentTargetAngle;
     private float angularVelocity;
-    private float currentAngularVelocity = 0f;
-
+    public GameObject CigarSizer;
+    //private float currentAngularVelocity = 0f;
+    
 
     void Start()
     {   
         //AudioSource audioSource = GetComponent<AudioSource>();
-        micClip = Microphone.Start(Microphone.devices[0], true, 10, 44100);
-        _deviceName = Microphone.devices[0];
+        /*for(int i = 0; i< Microphone.devices.Length; i++)
+        {
+            
+        }*/
+        string _deviceName = null; 
+        //_deviceName = Microphone.devices[0];
+        micClip = Microphone.Start(_deviceName, true, 10, 44100);
         startPosX = CigarFlame.transform.localPosition.x;
 
 
@@ -61,22 +68,32 @@ public class CigarBlower : MonoBehaviour
     }
     void FixedUpdate()
     {
-            if (micClip == null) return;
-
+        if (micClip == null) 
+        {   
+            BlowPowerText.text = "Нет звука?";
+            return;
+        }
+        
         float currentLoudness = GetLoudnessFromMic();
             // Use this value to drive game mechanics (e.g., scale an object, update a UI slider)
+        BlowPowerText.text = currentLoudness.ToString();
+        HealthText.text = CigarHP.ToString();
         Debug.Log("Mic Volume: " + currentLoudness);
         if(currentLoudness >= 0.14f)
         {
             CigarHP -= 1;
+            float sizeC = CigarSizer.transform.localScale.x - 0.001f;
+            Vector2 SizeVector = new Vector2(sizeC, sizeC);
+            CigarSizer.transform.localScale = SizeVector;
         }
         if(CigarHP <= 50)
         {
             Destroy(CigarFlame);
         }
         if(CigarHP <= 0)
-        {
+        {   
             Destroy(CigarSmoke);
+            HealthText.color = Color.green;
         }
 
 

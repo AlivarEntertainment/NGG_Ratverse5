@@ -8,7 +8,7 @@ using TMPro;
 public class FlashlightDetector : MonoBehaviour
 {
     [SerializeField] private Button detectButton;
-    [SerializeField] private TextMeshProUGUI statusText;
+    [SerializeField] private TextMeshPro statusText;
 
     public GameObject[] Deleters;
     public bool isOn;
@@ -105,11 +105,17 @@ public class FlashlightDetector : MonoBehaviour
     private void UpdateUI(bool isOn)
     {
         if(isOn == true)
-        {
+        {   
+            statusText.text = "Красота";
             for(int i =0; i<=Deleters.Length; i++)
             {
                 Deleters[i].SetActive(false);
             }
+            
+        }
+        else
+        {
+            statusText.text = UnityEngine.Random.Range(0, 100).ToString();
         }
     }
 }

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 146836f49ba8241899edcdcbc7d0a70f, type: 3}
+  m_Name: 1VAGA-RuneDraw
+  m_EditorClassIdentifier: 
+  <Minigame_Reward>k__BackingField: 5
+  <Object_Reward>k__BackingField: 10
+  <Minigame>k__BackingField: {fileID: 1248340870148869691, guid: c0048bcc4a9654d91947947de05951e3, type: 3}
+  <TargetObject>k__BackingField: "\u0423\u0434\u043E\u0447\u043A\u0430"
+  <ImageV>k__BackingField: {fileID: 21300000, guid: bfa0251bcd996446494f2cbc3ec927ac, type: 3}

@@ -24,20 +24,23 @@ public class FisingSpot : MonoBehaviour
         if(OtherPlayer.gameObject.tag == "Player")
         {
             playerMovement = OtherPlayer.GetComponent<PlayerMovement>();
-            playerMovement.FishingRod.SetActive(false);
+            //playerMovement.FishingRod.SetActive(false);
             Destroy(GettedFising);
+            playerMovement.animator.SetBool("IsFishing", false);
         }
     }
     public void EnteredSpot()
     {
         GettedFising = playerMovement.gameObject.AddComponent<Fishing>();
         GettedFising.fisingSpot = this;
-        GettedFising.enabled = false;
+        GettedFising.enabled = true;
+        playerMovement.animator.SetBool("IsFishing", true);
+
     }
     public void CanStartFishing()
     {   
         Debug.Log("Can");
-        playerMovement.FishingRod.SetActive(true);
+       // playerMovement.FishingRod.SetActive(true);
         GettedFising.StartCoroutine("FishTime");
         GettedFising.enabled = true;
     }
