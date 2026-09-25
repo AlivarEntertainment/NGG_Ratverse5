@@ -13,7 +13,7 @@ OcclusionCullingSettings:
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 9
+  serializedVersion: 10
   m_Fog: 0
   m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   m_FogMode: 3
@@ -38,12 +38,12 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
+  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 12
-  m_GIWorkflowMode: 1
   m_GISettings:
     serializedVersion: 2
     m_BounceScale: 1
@@ -66,9 +66,6 @@ LightmapSettings:
     m_LightmapParameters: {fileID: 0}
     m_LightmapsBakeMode: 1
     m_TextureCompression: 1
-    m_FinalGather: 0
-    m_FinalGatherFiltering: 1
-    m_FinalGatherRayCount: 256
     m_ReflectionCompression: 2
     m_MixedBakeMode: 2
     m_BakeBackend: 1
@@ -266,9 +263,9 @@ MonoBehaviour:
   - {fileID: 7675941118199492960, guid: 006f29d975dcd4bc6b7a45fdd5483f8c, type: 3}
   - {fileID: 1648742314916998888, guid: 986cb64092934ac4fae802d59e78bf2d, type: 3}
   - {fileID: 7675941118199492960, guid: 267ac5885861b4389a82437e87fb2aaf, type: 3}
-  - {fileID: 5149335333206019186, guid: 5351aca9bed064b8ab20fe32dfd583e2, type: 3}
   - {fileID: 8129486495014147115, guid: 164af5b6d01b74a2c907dbaec7225e66, type: 3}
   - {fileID: 2965422569746233306, guid: 7df4a0560777e4683807a6f4339c138e, type: 3}
+  - {fileID: 4943535918263565503, guid: f1663a66bc8bd41ca888d298e95d1d21, type: 3}
   - {fileID: 6403576977014536438, guid: 1b1fc1394c02742948c74b9c832711fd, type: 3}
   - {fileID: 5788681673135748021, guid: 3946c6800f37942109d0d2963b27df47, type: 3}
   - {fileID: 190404980787350399, guid: e991426f52a6c4e75b77953620ee6c9c, type: 3}
@@ -603,6 +600,8 @@ SpriteRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -753,15 +752,17 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0

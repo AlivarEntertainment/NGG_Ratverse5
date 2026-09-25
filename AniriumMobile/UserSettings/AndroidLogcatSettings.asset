@@ -3,7 +3,7 @@
     "m_SelectedProcess": {
         "deviceId": "bc4117507d75",
         "name": "com.AlivarEntertainment.Ratverse",
-        "processId": 31935,
+        "processId": 31524,
         "exited": false
     },
     "m_SelectedPriority": 0,
@@ -11,49 +11,49 @@
         {
             "deviceId": "bc4117507d75",
             "name": "com.AlivarEntertainment.Ratverse",
-            "processId": 27457,
+            "processId": 23371,
             "exited": true
         },
         {
             "deviceId": "bc4117507d75",
             "name": "com.AlivarEntertainment.Ratverse",
-            "processId": 28380,
+            "processId": 23917,
             "exited": true
         },
         {
             "deviceId": "bc4117507d75",
             "name": "com.AlivarEntertainment.Ratverse",
-            "processId": 28792,
+            "processId": 24490,
             "exited": true
         },
         {
             "deviceId": "bc4117507d75",
             "name": "com.AlivarEntertainment.Ratverse",
-            "processId": 31224,
+            "processId": 27391,
             "exited": true
         },
         {
             "deviceId": "bc4117507d75",
-            "name": "com.AlivarEntertainment.Ratverse",
-            "processId": 15383,
+            "name": "com.miui.gallery",
+            "processId": 14903,
             "exited": false
         },
         {
             "deviceId": "bc4117507d75",
             "name": "com.AlivarEntertainment.Ratverse",
-            "processId": 27260,
+            "processId": 27958,
             "exited": false
         },
         {
             "deviceId": "bc4117507d75",
             "name": "com.AlivarEntertainment.Ratverse",
-            "processId": 31373,
+            "processId": 30858,
             "exited": false
         },
         {
             "deviceId": "bc4117507d75",
             "name": "com.AlivarEntertainment.Ratverse",
-            "processId": 31935,
+            "processId": 31524,
             "exited": false
         },
         {
@@ -66,6 +66,36 @@
             "deviceId": "UKW8PNLFNF9DFMBU",
             "name": "com.AlivarEntertainment.Ratverse",
             "processId": 29584,
+            "exited": false
+        },
+        {
+            "deviceId": "b4e459230013",
+            "name": "com.AlivarEntertainment.Ratverse",
+            "processId": 6434,
+            "exited": false
+        },
+        {
+            "deviceId": "b4e459230013",
+            "name": "com.AlivarEntertainment.Ratverse",
+            "processId": 8466,
+            "exited": false
+        },
+        {
+            "deviceId": "b4e459230013",
+            "name": "com.AlivarEntertainment.Ratverse",
+            "processId": 9601,
+            "exited": false
+        },
+        {
+            "deviceId": "b4e459230013",
+            "name": "com.AlivarEntertainment.Ratverse",
+            "processId": 10190,
+            "exited": false
+        },
+        {
+            "deviceId": "b4e459230013",
+            "name": "com.AlivarEntertainment.Ratverse",
+            "processId": 10548,
             "exited": false
         }
     ],

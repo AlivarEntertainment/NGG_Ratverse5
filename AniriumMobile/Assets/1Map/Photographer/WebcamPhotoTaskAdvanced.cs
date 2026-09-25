@@ -12,15 +12,24 @@ using UnityEngine.Android;
 
 public class WebcamPhotoTaskAdvanced : MonoBehaviour
 {
+    // ===== ЦВЕТА ДЛЯ РАСПОЗНАВАНИЯ =====
+    public enum TargetColor
+    {
+        Red,    // красный
+        Blue,   // синий
+        Green   // зелёный
+    }
+
     [Header("Превью камеры")]
     public RawImage previewImage;
     public Button captureButton;
-    
+
     [Header("Снимок")]
-    public RawImage snapshotImage;     // показывает последний снимок или индикатор
+    public RawImage snapshotImage;
     public TextMeshProUGUI resultText;
     public QuestTaker questTaker;
     public EnterBabaYaga enterBabaYaga;
+
     [Header("GiveCARD")]
     public PlayerMovement playerMovement;
     public CardData cardData;
@@ -28,18 +37,62 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
     private float _growDuration = 0.5f;
     private float _finalCardScale = 0.75f;
 
+    // ===== ОБЛАСТЬ АНАЛИЗА (доли от размера previewImage) =====
+    [Header("Область анализа (доли 0-1)")]
+    [Tooltip("Левая граница (0 = левый край, 1 = правый)")]
+    [Range(0f, 1f)]
+    public float areaLeft = 0.25f;
+    
+    [Tooltip("Правая граница (0 = левый край, 1 = правый)")]
+    [Range(0f, 1f)]
+    public float areaRight = 0.75f;
+    
+    [Tooltip("Нижняя граница (0 = низ, 1 = верх)")]
+    [Range(0f, 1f)]
+    public float areaBottom = 0.25f;
+    
+    [Tooltip("Верхняя граница (0 = низ, 1 = верх)")]
+    [Range(0f, 1f)]
+    public float areaTop = 0.75f;
+    
+    // Порог — доля подходящих пикселей внутри рамки для успеха
+    [Range(0f, 1f)]
+    public float successThreshold = 0.3f;
+
+    // ===== ВНУТРЕННИЕ ПЕРЕМЕННЫЕ =====
     private WebCamTexture webcamTexture;
     private Texture2D capturedPhoto;
     private bool isCameraReady = false;
     private bool isCapturing = false;
+    private TargetColor currentTargetColor;
 
     void Start()
     {
         captureButton.onClick.AddListener(OnCaptureButton);
+        ChooseRandomTargetColor();
         StartCoroutine(InitializeCamera());
     }
 
-    // ========== ИНИЦИАЛИЗАЦИЯ С ПЕРЕБОРОМ РАЗРЕШЕНИЙ ==========
+    // ========== СЛУЧАЙНЫЙ ВЫБОР ЦВЕТА ==========
+    private void ChooseRandomTargetColor()
+    {
+        System.Array values = System.Enum.GetValues(typeof(TargetColor));
+        currentTargetColor = (TargetColor)values.GetValue(Random.Range(0, values.Length));
+
+        string colorName = currentTargetColor switch
+        {
+            TargetColor.Red => "красный",
+            TargetColor.Blue => "синий",
+            TargetColor.Green => "зелёный",
+            _ => "цвет"
+        };
+
+        Debug.Log($"[WebcamTask] Цель: {colorName}");
+        if (resultText != null)
+            resultText.text = $"Сфотографируй <color={colorName.ToLower()}>{colorName}</color> цвет в центре!";
+    }
+
+    // ========== ИНИЦИАЛИЗАЦИЯ КАМЕРЫ ==========
     IEnumerator InitializeCamera()
     {
 #if UNITY_ANDROID
@@ -63,7 +116,6 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
             yield break;
         }
 
-        // Выбираем заднюю камеру
         string backCamName = null;
         foreach (WebCamDevice device in WebCamTexture.devices)
         {
@@ -77,14 +129,12 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
             backCamName = WebCamTexture.devices[0].name;
 
         bool success = false;
-        // Пробуем разрешения от большего к меньшему
         foreach (var res in GetSupportedResolutions())
         {
             webcamTexture = new WebCamTexture(backCamName, res.width, res.height, 30);
             previewImage.texture = webcamTexture;
             webcamTexture.Play();
 
-            // Ждём первый кадр (до 3 сек)
             float waitTime = 0f;
             while (!webcamTexture.didUpdateThisFrame && waitTime < 3f)
             {
@@ -95,7 +145,7 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
             if (webcamTexture.didUpdateThisFrame && webcamTexture.width > 16 && webcamTexture.height > 16)
             {
                 success = true;
-                Debug.Log($"Камера запущена с разрешением {webcamTexture.width}x{webcamTexture.height}");
+                Debug.Log($"Камера запущена: {webcamTexture.width}x{webcamTexture.height}");
                 break;
             }
             else
@@ -107,7 +157,7 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
 
         if (!success)
         {
-            Debug.LogError("Не удалось запустить камеру ни с одним разрешением!");
+            Debug.LogError("Не удалось запустить камеру!");
             captureButton.interactable = false;
         }
         else
@@ -119,7 +169,6 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
 
     private List<(int width, int height)> GetSupportedResolutions()
     {
-        // Список приоритетных разрешений (от большего к меньшему)
         return new List<(int, int)>
         {
             (1920, 1080), (1280, 720), (960, 540), (640, 480), (480, 320), (320, 240)
@@ -137,13 +186,12 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
         StartCoroutine(CapturePhotoCoroutine());
     }
 
-    // ========== АСИНХРОННЫЙ ЗАХВАТ С КОРРЕКЦИЕЙ ПОВОРОТА ==========
+    // ========== ЗАХВАТ ФОТО ==========
     IEnumerator CapturePhotoCoroutine()
     {
         isCapturing = true;
         captureButton.interactable = false;
 
-        // Ждём свежий кадр (до 2 сек)
         float timeout = 2f;
         while (!webcamTexture.didUpdateThisFrame && timeout > 0)
         {
@@ -151,47 +199,56 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
             timeout -= Time.deltaTime;
         }
 
-        bool success = false;
+        bool captureSuccess = false;
         if (webcamTexture.didUpdateThisFrame)
         {
             try
             {
-                // 1. Получаем сырые пиксели
+                // ===== АНАЛИЗ СЫРОГО КАДРА (до поворота) =====
+                bool analysisSuccess = AnalyzeWebcamTexture();
+
+                // Получаем сырые пиксели
                 Color[] rawPixels = webcamTexture.GetPixels();
                 Texture2D rawTex = new Texture2D(webcamTexture.width, webcamTexture.height, TextureFormat.RGB24, false);
                 rawTex.SetPixels(rawPixels);
                 rawTex.Apply();
 
-                // 2. Узнаём ориентацию (поворот и зеркалирование)
-                int rotation = webcamTexture.videoRotationAngle;       // 0, 90, 180, 270
-                bool mirrored = webcamTexture.videoVerticallyMirrored; // true для фронтальной камеры
+                int rotation = webcamTexture.videoRotationAngle;
+                bool mirrored = webcamTexture.videoVerticallyMirrored;
 
-                // 3. Применяем коррекцию
                 capturedPhoto = ApplyRotationAndMirror(rawTex, rotation, mirrored);
 
-                // 4. Проверяем результат
                 if (capturedPhoto != null && capturedPhoto.width > 0 && capturedPhoto.height > 0)
                 {
-                    success = true;
-                    Debug.Log($"Кадр захвачен. Поворот: {rotation}, зеркалирование: {mirrored}");
+                    captureSuccess = true;
+                    Debug.Log($"Кадр захвачен. Поворот: {rotation}, зерк.: {mirrored}");
 
-                    // Сохраняем фото в постоянное хранилище
                     string path = Path.Combine(Application.persistentDataPath, "snapshot.png");
                     File.WriteAllBytes(path, capturedPhoto.EncodeToPNG());
-                    Debug.Log("Фото сохранено: " + path);
 
-                    // Показываем снимок в окошке
+                    // Показываем снимок
                     snapshotImage.texture = capturedPhoto;
                     snapshotImage.gameObject.SetActive(true);
 
-                    // Зелёный индикатор успеха (поверх снимка или вместо него – по желанию)
-                    Texture2D greenTex = new Texture2D(1, 1);
-                    greenTex.SetPixel(0, 0, Color.green);
-                    greenTex.Apply();
-                    snapshotImage.texture = greenTex; // теперь окошко зелёное
+                    if (analysisSuccess)
+                    {
+                        Debug.Log("Игрок молодец!");
+                        GiveCard();
+                        questTaker.OnMinigameDone(0);
+                        enterBabaYaga.Invoke("ExitBabaYaga", 4);
+                    }
+                    else
+                    {
+                        Debug.Log("Игрок врун!");
+                        if (resultText != null)
+                            resultText.text = "Врун! Попробуй ещё раз.";
+                    }
 
-                    // Анализ
-                    Analyze(capturedPhoto);
+                    // Индикатор результата поверх снимка
+                    Texture2D indicatorTex = new Texture2D(1, 1);
+                    indicatorTex.SetPixel(0, 0, analysisSuccess ? Color.green : Color.red);
+                    indicatorTex.Apply();
+                    snapshotImage.texture = indicatorTex;
                 }
                 else
                 {
@@ -200,17 +257,16 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
             }
             catch (System.Exception e)
             {
-                Debug.LogError("Ошибка при захвате/преобразовании: " + e.Message);
+                Debug.LogError("Ошибка при захвате: " + e.Message);
             }
         }
         else
         {
             Debug.LogError("Таймаут: камера не обновилась");
-            resultText.text = "Ошибка камеры. Попробуйте снова.";
+            if (resultText != null) resultText.text = "Ошибка камеры. Попробуйте снова.";
         }
 
-        // Если не удалось – красный индикатор
-        if (!success)
+        if (!captureSuccess)
         {
             Texture2D redTex = new Texture2D(1, 1);
             redTex.SetPixel(0, 0, Color.red);
@@ -223,14 +279,13 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
         captureButton.interactable = true;
     }
 
-    // ========== КОРРЕКЦИЯ ПОВОРОТА И ЗЕРКАЛИРОВАНИЯ ==========
+    // ========== КОРРЕКЦИЯ ПОВОРОТА ==========
     private Texture2D ApplyRotationAndMirror(Texture2D source, int rotationAngle, bool verticallyMirrored)
     {
         int w = source.width;
         int h = source.height;
         Color[] pixels = source.GetPixels();
 
-        // Определяем новые размеры после поворота
         int newW = (rotationAngle == 90 || rotationAngle == 270) ? h : w;
         int newH = (rotationAngle == 90 || rotationAngle == 270) ? w : h;
 
@@ -243,37 +298,18 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
                 int srcIndex = y * w + x;
                 Color color = pixels[srcIndex];
 
-                // Поворот
                 int destX = x, destY = y;
                 switch (rotationAngle)
                 {
-                    case 90:
-                        destX = h - 1 - y;
-                        destY = x;
-                        break;
-                    case 180:
-                        destX = w - 1 - x;
-                        destY = h - 1 - y;
-                        break;
-                    case 270:
-                        destX = y;
-                        destY = w - 1 - x;
-                        break;
-                    default: // 0°
-                        break;
+                    case 90:  destX = h - 1 - y; destY = x; break;
+                    case 180: destX = w - 1 - x; destY = h - 1 - y; break;
+                    case 270: destX = y; destY = w - 1 - x; break;
                 }
 
-                // Зеркалирование (для фронтальной камеры)
-                if (verticallyMirrored)
-                {
-                    destX = newW - 1 - destX;
-                }
+                if (verticallyMirrored) destX = newW - 1 - destX;
 
-                // Защита от выхода за границы
                 if (destX >= 0 && destX < newW && destY >= 0 && destY < newH)
-                {
                     rotatedPixels[destY * newW + destX] = color;
-                }
             }
         }
 
@@ -283,34 +319,136 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
         return result;
     }
 
-    // ========== АНАЛИЗ (БЕЗ ИЗМЕНЕНИЙ) ==========
-    void Analyze(Texture2D photo)
+    // ========== АНАЛИЗ WEBCAMTEXTURE (ОТНОСИТЕЛЬНО PREVIEWIMAGE) ==========
+    bool AnalyzeWebcamTexture()
     {
-        Color[] px = photo.GetPixels();
-        int total = px.Length;
-        int reds = 0;
-        foreach (Color c in px)
+        if (webcamTexture == null || !webcamTexture.isPlaying)
         {
-            float h, s, v;
-            Color.RGBToHSV(c, out h, out s, out v);
-            if ((h < 0.05f || h > 0.95f) && s > 0.4f && v > 0.2f)
-                reds++;
+            Debug.LogWarning("Камера не активна для анализа");
+            return false;
         }
-        float ratio = (float)reds / total;
-        Debug.Log($"Red ratio: {ratio:P2}");
-        if (ratio > 0.3f)
+
+        int texWidth = webcamTexture.width;
+        int texHeight = webcamTexture.height;
+
+        // Переводим доли (0-1) в пиксели
+        int xMin = Mathf.RoundToInt(areaLeft * texWidth);
+        int xMax = Mathf.RoundToInt(areaRight * texWidth);
+        int yMin = Mathf.RoundToInt(areaBottom * texHeight);
+        int yMax = Mathf.RoundToInt(areaTop * texHeight);
+
+        // Защита от выхода за границы
+        xMin = Mathf.Clamp(xMin, 0, texWidth - 1);
+        xMax = Mathf.Clamp(xMax, 0, texWidth - 1);
+        yMin = Mathf.Clamp(yMin, 0, texHeight - 1);
+        yMax = Mathf.Clamp(yMax, 0, texHeight - 1);
+
+        // Гарантируем, что min <= max
+        if (xMin > xMax) (xMin, xMax) = (xMax, xMin);
+        if (yMin > yMax) (yMin, yMax) = (yMax, yMin);
+
+        Debug.Log($"[Анализ] Область в пикселях: ({xMin},{yMin}) - ({xMax},{yMax}), " +
+                  $"размер: {xMax - xMin + 1}x{yMax - yMin + 1}, фото: {texWidth}x{texHeight}");
+
+        if (xMin >= xMax || yMin >= yMax)
         {
-            Debug.Log("игрок молодец");
-            GiveCard();
-            questTaker.OnMinigameDone(0);
-            enterBabaYaga.Invoke("ExitBabaYaga", 4);
+            Debug.LogWarning("Область анализа пустая!");
+            return false;
         }
-        else
+
+        Color[] pixels = webcamTexture.GetPixels();
+        int total = 0;
+        int matches = 0;
+
+        for (int y = yMin; y <= yMax; y++)
         {
-            Debug.Log("игрок врун!");
-            resultText.text = "Врун! Попробуй ещё раз.";
+            for (int x = xMin; x <= xMax; x++)
+            {
+                Color c = pixels[y * texWidth + x];
+                float h, s, v;
+                Color.RGBToHSV(c, out h, out s, out v);
+
+                bool isMatch = CheckColorMatch(h, s, v);
+                total++;
+                if (isMatch) matches++;
+            }
+        }
+
+        float ratio = total > 0 ? (float)matches / total : 0f;
+        string colorName = currentTargetColor.ToString();
+        Debug.Log($"{colorName} ratio в области: {ratio:P2} ({matches}/{total})");
+
+        return ratio >= successThreshold;
+    }
+
+    // Проверка одного пикселя на соответствие целевому цвету
+    private bool CheckColorMatch(float h, float s, float v)
+    {
+        if (s < 0.4f || v < 0.2f) return false;
+
+        switch (currentTargetColor)
+        {
+            case TargetColor.Red:
+                return (h < 0.05f || h > 0.95f);
+            case TargetColor.Blue:
+                return (h > 0.55f && h < 0.72f);
+            case TargetColor.Green:
+                return (h > 0.25f && h < 0.42f);
+            default:
+                return false;
         }
     }
+
+    // ========== GIZMOS ДЛЯ ВИЗУАЛИЗАЦИИ ОБЛАСТИ (ОТНОСИТЕЛЬНО PREVIEWIMAGE) ==========
+#if UNITY_EDITOR
+    void OnDrawGizmos()
+    {
+        if (previewImage == null) return;
+
+        RectTransform rectTransform = previewImage.GetComponent<RectTransform>();
+        if (rectTransform == null) return;
+
+        // Получаем углы RectTransform в мировых координатах
+        Vector3[] corners = new Vector3[4];
+        rectTransform.GetWorldCorners(corners);
+
+        // corners: [0]=нижний левый, [1]=верхний левый, [2]=верхний правый, [3]=нижний правый
+        Vector3 bottomLeft = corners[0];
+        Vector3 topLeft = corners[1];
+        Vector3 topRight = corners[2];
+        Vector3 bottomRight = corners[3];
+
+        // ПРАВИЛЬНАЯ БИЛИНЕЙНАЯ ИНТЕРПОЛЯЦИЯ
+        // Нижняя сторона
+        Vector3 bottomLeftPoint = Vector3.Lerp(bottomLeft, bottomRight, areaLeft);
+        Vector3 bottomRightPoint = Vector3.Lerp(bottomLeft, bottomRight, areaRight);
+
+        // Верхняя сторона
+        Vector3 topLeftPoint = Vector3.Lerp(topLeft, topRight, areaLeft);
+        Vector3 topRightPoint = Vector3.Lerp(topLeft, topRight, areaRight);
+
+        // Теперь интерполируем по Y
+        Vector3 bl = Vector3.Lerp(bottomLeftPoint, topLeftPoint, areaBottom);
+        Vector3 br = Vector3.Lerp(bottomRightPoint, topRightPoint, areaBottom);
+        Vector3 tl = Vector3.Lerp(bottomLeftPoint, topLeftPoint, areaTop);
+        Vector3 tr = Vector3.Lerp(bottomRightPoint, topRightPoint, areaTop);
+
+        // Рисуем рамку
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawLine(bl, br);
+        Gizmos.DrawLine(br, tr);
+        Gizmos.DrawLine(tr, tl);
+        Gizmos.DrawLine(tl, bl);
+
+        // Рисуем центр
+        Vector3 center = (bl + br + tl + tr) / 4f;
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(center, 0.05f);
+
+        // Подпись
+        UnityEditor.Handles.Label(center, $"Area: {areaLeft:F2}-{areaRight:F2}, {areaBottom:F2}-{areaTop:F2}");
+    }
+#endif
 
     // ========== ОЧИСТКА РЕСУРСОВ ==========
     void OnDestroy()
@@ -319,7 +457,7 @@ public class WebcamPhotoTaskAdvanced : MonoBehaviour
             webcamTexture.Stop();
     }
 
-    // ========== ВЫДАЧА КАРТЫ (ОРИГИНАЛ) ==========
+    // ========== ВЫДАЧА КАРТЫ ==========
     public void GiveCard()
     {
         playerMovement = NetworkClient.localPlayer.gameObject.GetComponent<PlayerMovement>();

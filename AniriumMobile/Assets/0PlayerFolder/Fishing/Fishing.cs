@@ -37,7 +37,7 @@ public class Fishing : MonoBehaviour
         for(int i = 0; i <= 10000; i++)
         {
             yield return new WaitForSeconds(Random.Range(3.0f, 10.0f));
-            Handheld.Vibrate();
+            //Handheld.Vibrate();
             GoodCondition = true;
             spawndeWaves = Instantiate(fisingSpot.WavesObj, fisingSpot.SpawnWavesPos.position, Quaternion.identity);
             StartCoroutine(ChangeCondition());

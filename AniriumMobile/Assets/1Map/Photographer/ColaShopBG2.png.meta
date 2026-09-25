@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ColaShopBG2_0: 7799622503340169547
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

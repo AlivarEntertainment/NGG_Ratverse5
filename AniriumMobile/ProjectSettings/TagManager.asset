@@ -51,3 +51,9 @@ TagManager:
   - name: Minigame
     uniqueID: 1307191579
     locked: 0
+  - name: Test
+    uniqueID: 1118195825
+    locked: 0
+  - name: test2
+    uniqueID: 2878592035
+    locked: 0
