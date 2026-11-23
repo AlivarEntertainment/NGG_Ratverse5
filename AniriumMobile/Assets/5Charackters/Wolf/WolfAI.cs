@@ -1,6 +1,6 @@
 using UnityEngine;
 using Mirror;
-
+using System.Collections;
 public class WolfAI : NetworkBehaviour
 {
     // ══════════════════════════════════════════════
@@ -92,10 +92,25 @@ public class WolfAI : NetworkBehaviour
     // ══════════════════════════════════════════════
     private void Awake() { animator = GetComponent<Animator>(); }
 
+
+
+
+
+public Vector2 knockbackForce;
+public float knockbackDecay = 0f;
+
+
+
     private void Update()
     {
         if (isServer) ServerTick();
         if (isBrain)  BrainTick();
+
+        if (knockbackDecay > 0.1f) {
+            transform.position = Vector2.MoveTowards(transform.position, new Vector2(brainTarget.x + (3 * transform.localScale.x), brainTarget.y - 0.5f), 100);
+            Debug.Log("DEEEEEECCCAAAAY");
+            knockbackDecay = 0;
+        }
     }
 
     private void LateUpdate()
@@ -207,8 +222,13 @@ public class WolfAI : NetworkBehaviour
 
             float d = Vector2.Distance(transform.position, hits[i].transform.position);
             if (d <= catchDistanceThreshold)
-            {
+            {   
+                transform.position = Vector2.MoveTowards(transform.position, new Vector2(brainTarget.x + (1 * transform.localScale.x), brainTarget.y - 1), 100);
+               knockbackDecay = 3;
+               
                 ServerOnCaught(nid.netId);
+                
+                Debug.Log("БРОБРОГУГУГУ");
                 return;
             }
         }
@@ -220,7 +240,12 @@ public class WolfAI : NetworkBehaviour
         for (int i = 0; i < hits.Length; i++)
         {
             var nid = TryGetPlayer(hits[i]);
-            if (nid != null) { ServerOnCaught(nid.netId); return true; }
+            if (nid != null) { ServerOnCaught(nid.netId); 
+                 knockbackDecay = 3;
+               
+                Debug.Log(brainTarget.x + brainTarget.y ); return true; 
+            
+            }
         }
         return false;
     }
@@ -238,7 +263,9 @@ public class WolfAI : NetworkBehaviour
         srvCooldownUntil = NetworkTime.time + attackCooldown;
         syncIsAngry      = false;
         syncIsChill      = true;
-
+        Debug.Log("БРОБРОГУГУГУ111111");
+         knockbackDecay = 3;
+        Debug.Log(brainTarget.x + " 4 " + brainTarget.y);
         RpcPlayerCaught(caughtNetId);
 
         if (NetworkServer.connections.TryGetValue(srvBrainConnId, out var brainConn))
@@ -247,9 +274,42 @@ public class WolfAI : NetworkBehaviour
 
     [ClientRpc]
     private void RpcPlayerCaught(uint playerNetId)
-    {
-        if (animator != null) animator.SetTrigger("Attack");
+    {   
+         knockbackDecay = 3;
+        if (animator != null) 
+        {   
+            knockbackDecay = 3;
+
+            Debug.Log(brainTarget.x + " 3 " + brainTarget.y);
+            PlayerMovement playerMovement = brainPlayer.gameObject.GetComponent<PlayerMovement>();
+            StartCoroutine(StopPlayer(playerMovement));
+            animator.SetTrigger("Kick"); 
+            Debug.Log("БРОБРОГУГУГУ2222222");
+            
+        }
     }
+
+    IEnumerator StopPlayer(PlayerMovement player)
+    {   
+        this.gameObject.transform.position = Vector2.MoveTowards(transform.position, new Vector2(brainTarget.x + (1 * transform.localScale.x), brainTarget.y - 1), 15 * Time.deltaTime);
+               
+        float Speed = player.moveSpeed;
+        player.moveSpeed = 0.1f;
+        yield return new WaitForSeconds(4);
+        player.moveSpeed = Speed;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
 
     [TargetRpc]
     private void TargetRpcOnCaught(NetworkConnection target)

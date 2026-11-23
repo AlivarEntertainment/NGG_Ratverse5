@@ -1,63 +1,122 @@
 // WebGLClientConnector.cs
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Mirror;
 using TMPro;
+
 public class WebGLClientConnector : MonoBehaviour
-{   
-    //public GameObject playerPrefab; // Назначьте в инспекторе
+{
+    [Header("Поля")]
     public TMP_InputField IpText;
     public TMP_InputField playerName;
-    //public GameObject CanvasDeactive;
-    //public UIControlls CanvasHead;
-    public string ip;
-   // public string FinalAdress;
+
+    public static bool AutoDiscoveryMode = false;
+
+    private const string TAG = "[Menu]";
+
+    [Header("Сцены")]
+    [SerializeField] private int connectionSceneIndex = 1;
+
     private void Start()
     {
-        // Автозаполнение последним именем (опционально)
-        if (ConnectionData.Instance != null && !string.IsNullOrEmpty(ConnectionData.Instance.PlayerName))
+        if (ConnectionData.Instance != null)
         {
-            playerName.text = ConnectionData.Instance.PlayerName;
+            if (playerName != null)
+                playerName.text = ConnectionData.Instance.PlayerName;
+
+            if (!string.IsNullOrEmpty(ConnectionData.Instance.ServerAddress)
+                && IpText != null)
+            {
+                IpText.text = ConnectionData.Instance.ServerAddress;
+            }
         }
+
+        if (IpText == null)
+            Debug.LogWarning($"{TAG} IpText не назначен!");
+
+        if (playerName == null)
+            Debug.LogWarning($"{TAG} PlayerName не назначен!");
     }
+
+    private void SavePlayerName()
+    {
+        if (ConnectionData.Instance == null)
+            return;
+
+        string name = playerName != null
+            ? playerName.text.Trim()
+            : "Player";
+
+        ConnectionData.Instance.PlayerName =
+            string.IsNullOrEmpty(name) ? "Player" : name;
+    }
+
+    // АВТОМАТИЧЕСКИЙ ПОИСК
+    public void OnAutoFindClick()
+    {
+        SavePlayerName();
+
+        AutoDiscoveryMode = true;
+
+        if (ConnectionData.Instance != null)
+            ConnectionData.Instance.ServerAddress = "";
+
+        Debug.Log($"{TAG} Запуск автоматического поиска");
+
+        SceneManager.LoadScene(connectionSceneIndex);
+    }
+
+    // РУЧНОЕ ПОДКЛЮЧЕНИЕ
     public void OnStartButton()
     {
-        ip = IpText.text.ToString();
-        if (!string.IsNullOrEmpty(ip) && ip != "127.0.0.1")
-        {   
-            //FinalAdress = ip;
-            ConnectionData.Instance.PlayerName = playerName.text;
-            ConnectionData.Instance.ServerAddress = ip;
-            Debug.Log($"[CLIENT] Подключение к {ip}");
-            SceneManager.LoadScene(1);
-            //NetworkManager.singleton.networkAddress = ip;
-            //NetworkManager.singleton.StartClient(); 
-            //PlayerMovement playerMovement =  NetworkClient.localPlayer.gameObject.GetComponent<PlayerMovement>();
-            //CanvasHead.Player_Name = playerName.text.ToString();
-            // Только клиент
-            
-            //CanvasDeactive.SetActive(false);
-        }
-        /*else if(ip == "127.0.0.1")
-        {
-            NetworkManager.singleton.networkAddress = ip;
-            NetworkManager.singleton.StartHost();
-            CanvasDeactive.SetActive(false);
-        }*/
+        if (IpText == null)
+            return;
 
+        string address = IpText.text.Trim();
+
+        if (string.IsNullOrEmpty(address))
+        {
+            Debug.LogWarning($"{TAG} IP не введён");
+            return;
+        }
+
+        if (address == "127.0.0.1")
+        {
+            Debug.LogWarning($"{TAG} Нельзя использовать localhost");
+            return;
+        }
+
+        SavePlayerName();
+
+        if (ConnectionData.Instance != null)
+            ConnectionData.Instance.ServerAddress = address;
+
+        AutoDiscoveryMode = false;
+
+        Debug.Log($"{TAG} Ручное подключение: {address}");
+
+        SceneManager.LoadScene(connectionSceneIndex);
     }
-    public void OnSkinButtonClick(int SkinId)
+
+    public void OnSkinButtonClick(int id)
     {
-        ConnectionData.Instance.Color = SkinId;
+        if (ConnectionData.Instance != null)
+            ConnectionData.Instance.Color = id;
     }
-    public void OnEnterIpClick(string ButtonId)
+
+    public void OnEnterIpClick(string value)
     {
-        ip = ip + ButtonId;
-        IpText.text = ip;   
+        if (IpText != null)
+            IpText.text += value;
     }
+
+    public void OnClearIpClick()
+    {
+        if (IpText != null)
+            IpText.text = "";
+    }
+
     public void OnConnectionError()
     {
-    Debug.Log("WebGL: Connection failed!");
-    // Здесь можно показать сообщение пользователю
+        Debug.LogError($"{TAG} Ошибка подключения");
     }
 }
