@@ -1,95 +1,115 @@
-using System.Collections;
 using UnityEngine;
-using Unity.Notifications; // Единый API
-using Unity.Notifications.Android; // Для Android-специфичных настроек
+using UnityEngine.Android;
+using Unity.Notifications.Android;
 using System;
+using System.Collections;
+
 public class NotificationManager : MonoBehaviour
 {
     public static NotificationManager Instance { get; private set; }
 
-    // ID канала для Android (должен быть уникальным)
-    private const string ANDROID_CHANNEL_ID = "password_channel_01";
+    private const string CHANNEL_ID = "password_channel_v2";
 
-    void Awake()
+    private bool initialized = false;
+
+    private void Awake()
     {
-        // Синглтон для удобного доступа
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
+
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        // Инициализация при старте
+#if UNITY_ANDROID && !UNITY_EDITOR
         InitializeNotifications();
+#endif
     }
 
-    void InitializeNotifications()
+    private void InitializeNotifications()
     {
-        // Проверяем, запущено ли приложение в редакторе
-        if (Application.isEditor)
+        Debug.Log("[NOTIFICATION] Инициализация...");
+
+        AndroidNotificationCenter.Initialize();
+
+        AndroidNotificationChannel channel = new AndroidNotificationChannel()
         {
-            Debug.Log("[NotificationManager] Работа в редакторе. Реальные уведомления отправляться не будут.");
-            return;
-        }
-
-        // Инициализация для мобильных платформ
-        // Настройка аргументов для Android (создание канала)
-        var args = NotificationCenterArgs.Default;
-        args.AndroidChannelId = ANDROID_CHANNEL_ID;
-        args.AndroidChannelName = "Игровые пароли"; // Имя, видимое пользователю
-        args.AndroidChannelDescription = "Уведомления с паролями от игры";
-        
-        NotificationCenter.Initialize(args);
-        Debug.Log("[NotificationManager] Система уведомлений инициализирована.");
-
-        // Запрашиваем разрешение (необходимо для Android 13+ и iOS)
-        StartCoroutine(RequestPermissionCoroutine());
-    }
-
-    IEnumerator RequestPermissionCoroutine()
-    {
-        var request = NotificationCenter.RequestPermission();
-        // Ждем, пока пользователь не ответит на запрос
-        if (request.Status == NotificationsPermissionStatus.RequestPending)
-        {
-            yield return request;
-        }
-        Debug.Log($"[NotificationManager] Статус разрешения: {request.Status}");
-    }
-
-    /// <summary>
-    /// Отправляет локальное уведомление с паролем.
-    /// </summary>
-    /// <param name="password">Сгенерированный пароль</param>
-    public void SendPasswordNotification(string password)
-    {
-        string title = "🔐 Ваш пароль доступа";
-        string body = $"Сгенерирован новый пароль: {password}. Никому его не сообщайте.";
-
-        // В редакторе просто выводим в консоль для симуляции
-        if (Application.isEditor)
-        {
-            Debug.Log($"[СИМУЛЯЦИЯ УВЕДОМЛЕНИЯ] {title}\n{body}");
-            // Здесь при желании можно добавить вывод в UI (например, через OnGUI)
-            return;
-        }
-
-        // Создаем объект уведомления (общий для обеих платформ)
-        var notification = new Notification()
-        {
-            Title = title,
-            Text = body
+            Id = CHANNEL_ID,
+            Name = "Игровые пароли",
+            Description = "Уведомления с паролями",
+            Importance = Importance.High,
+            EnableVibration = true,
+            EnableLights = true,
+            CanShowBadge = true
         };
 
-        // Отправляем уведомление немедленно
-        // (В реальном приложении можно использовать ScheduleNotification для отложенной отправки)
-        NotificationCenter.ScheduleNotification(notification, new NotificationIntervalSchedule(TimeSpan.Zero));
-        Debug.Log($"[NotificationManager] Уведомление отправлено с паролем: {password}");
+        AndroidNotificationCenter.RegisterNotificationChannel(channel);
+
+        initialized = true;
+
+        Debug.Log("[NOTIFICATION] Канал создан!");
+
+        StartCoroutine(RequestPermission());
     }
-    
-    // Опционально: обработка клика по уведомлению
-    // (Требует дополнительной настройки для каждой платформы)
-    // void OnApplicationFocus(bool hasFocus) { ... }
+
+    private IEnumerator RequestPermission()
+    {
+        // Android 13+
+        var request = new PermissionRequest();
+
+        while (request.Status == PermissionStatus.RequestPending)
+        {
+            yield return null;
+        }
+
+        Debug.Log("[NOTIFICATION] Permission: " + request.Status);
+        Debug.Log("[NOTIFICATION] OS Permission: " +
+                  AndroidNotificationCenter.UserPermissionToPost);
+    }
+
+    public void SendPasswordNotification(string password)
+    {
+#if UNITY_EDITOR
+        Debug.Log("[TEST] Пароль: " + password);
+        return;
+#endif
+
+#if UNITY_ANDROID
+        if (!initialized)
+        {
+            Debug.LogError("[NOTIFICATION] Manager не инициализирован!");
+            return;
+        }
+
+        var permission = AndroidNotificationCenter.UserPermissionToPost;
+
+        Debug.Log("[NOTIFICATION] Текущее разрешение: " + permission);
+
+        if (permission != PermissionStatus.Allowed)
+        {
+            Debug.LogError("[NOTIFICATION] Нет разрешения на уведомления!");
+            return;
+        }
+
+        AndroidNotification notification = new AndroidNotification()
+        {
+            Title = "Ваш пароль доступа",
+            Text = "Новый пароль: " + password,
+            FireTime = DateTime.Now.AddSeconds(5),
+            ShowInForeground = true,
+            ShouldAutoCancel = true
+        };
+
+        int notificationId = AndroidNotificationCenter.SendNotification(
+            notification,
+            CHANNEL_ID
+        );
+
+        Debug.LogError(
+            "[NOTIFICATION] Отправлено. ID: " + notificationId
+        );
+#endif
+    }
 }

@@ -200,7 +200,7 @@ namespace Mirror.Discovery
             // average time for UdpClient.Available : 10 us
 
             UdpReceiveResult udpReceiveResult = await udpClient.ReceiveAsync();
-
+            Debug.Log("11-ReciveRequest");
             using (NetworkReaderPooled networkReader = NetworkReaderPool.Get(udpReceiveResult.Buffer))
             {
                 long handshake = networkReader.ReadLong();
@@ -310,30 +310,39 @@ namespace Mirror.Discovery
         public void StartDiscovery()
         {
             if (!SupportedOnThisPlatform)
-                throw new PlatformNotSupportedException("Network discovery not supported in this platform");
-
-            StopDiscovery();
-
-            try
             {
+                Debug.Log("11-0");
+                 Debug.Log("11-1");
+                StopDiscovery();
+                throw new PlatformNotSupportedException("Network discovery not supported in this platform");
+            }
+           
+            try
+            {   
+                Debug.Log("11-2");
                 // Setup port
                 clientUdpClient = new UdpClient(0)
                 {
+                    
                     EnableBroadcast = true,
                     MulticastLoopback = false
+                    
                 };
+                Debug.Log("11-35");
             }
             catch (Exception)
             {
                 // Free the port if we took it
-                //Debug.LogError("NetworkDiscoveryBase StartDiscovery Exception");
+                Debug.LogError("NetworkDiscoveryBase StartDiscovery Exception");
+                Debug.Log("11-3");
                 Shutdown();
                 throw;
             }
 
             _ = ClientListenAsync();
-
+            Debug.Log("11-4");
             if (enableActiveDiscovery) InvokeRepeating(nameof(BroadcastDiscoveryRequest), 0, ActiveDiscoveryInterval);
+            Debug.Log("11-39");
         }
 
         /// <summary>
@@ -342,6 +351,7 @@ namespace Mirror.Discovery
         public void StopDiscovery()
         {
             //Debug.Log("NetworkDiscoveryBase StopDiscovery");
+            Debug.Log("11-6");
             Shutdown();
         }
 
@@ -384,9 +394,15 @@ namespace Mirror.Discovery
         /// Sends discovery request from client
         /// </summary>
         public void BroadcastDiscoveryRequest()
-        {
+        {   
+            Debug.Log("BroadcastDeiscoveryRequest");
             if (clientUdpClient == null)
+            {   
+                Debug.Log("return");
                 return;
+
+            }
+                
 
             if (NetworkClient.isConnected)
             {
@@ -399,7 +415,8 @@ namespace Mirror.Discovery
             if (!string.IsNullOrWhiteSpace(BroadcastAddress))
             {
                 try
-                {
+                {   
+                    Debug.Log("ENDPOITN");
                     endPoint = new IPEndPoint(IPAddress.Parse(BroadcastAddress), serverBroadcastListenPort);
                 }
                 catch (Exception ex)
@@ -419,12 +436,13 @@ namespace Mirror.Discovery
                     writer.Write(request);
 
                     ArraySegment<byte> data = writer.ToArraySegment();
-
+                    Debug.Log("TRY");
                     //Debug.Log($"Discovery: Sending BroadcastDiscoveryRequest {request}");
                     clientUdpClient.SendAsync(data.Array, data.Count, endPoint);
                 }
                 catch (Exception)
-                {
+                {   
+                    //Debug.Log(Exception.ToString());
                     // It is ok if we can't broadcast to one of the addresses
                 }
             }
@@ -445,7 +463,7 @@ namespace Mirror.Discovery
             // average time for UdpClient.Available : 10 us
 
             UdpReceiveResult udpReceiveResult = await udpClient.ReceiveAsync();
-
+            Debug.Log("11-ReciveGame");
             using (NetworkReaderPooled networkReader = NetworkReaderPool.Get(udpReceiveResult.Buffer))
             {
                 if (networkReader.ReadLong() != secretHandshake)

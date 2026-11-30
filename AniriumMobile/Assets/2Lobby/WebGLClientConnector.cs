@@ -1,122 +1,70 @@
-// WebGLClientConnector.cs
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Mirror;
 using TMPro;
 
 public class WebGLClientConnector : MonoBehaviour
 {
-    [Header("Поля")]
     public TMP_InputField IpText;
     public TMP_InputField playerName;
+    public string ip;
 
     public static bool AutoDiscoveryMode = false;
 
-    private const string TAG = "[Menu]";
-
-    [Header("Сцены")]
-    [SerializeField] private int connectionSceneIndex = 1;
-
     private void Start()
     {
-        if (ConnectionData.Instance != null)
+        /*if (ConnectionData.Instance != null &&
+            !string.IsNullOrEmpty(ConnectionData.Instance.PlayerName))
         {
-            if (playerName != null)
-                playerName.text = ConnectionData.Instance.PlayerName;
-
-            if (!string.IsNullOrEmpty(ConnectionData.Instance.ServerAddress)
-                && IpText != null)
-            {
-                IpText.text = ConnectionData.Instance.ServerAddress;
-            }
-        }
-
-        if (IpText == null)
-            Debug.LogWarning($"{TAG} IpText не назначен!");
-
-        if (playerName == null)
-            Debug.LogWarning($"{TAG} PlayerName не назначен!");
+            playerName.text = ConnectionData.Instance.PlayerName;
+        }*/
     }
 
-    private void SavePlayerName()
-    {
-        if (ConnectionData.Instance == null)
-            return;
-
-        string name = playerName != null
-            ? playerName.text.Trim()
-            : "Player";
-
-        ConnectionData.Instance.PlayerName =
-            string.IsNullOrEmpty(name) ? "Player" : name;
-    }
-
-    // АВТОМАТИЧЕСКИЙ ПОИСК
-    public void OnAutoFindClick()
-    {
-        SavePlayerName();
-
-        AutoDiscoveryMode = true;
-
-        if (ConnectionData.Instance != null)
-            ConnectionData.Instance.ServerAddress = "";
-
-        Debug.Log($"{TAG} Запуск автоматического поиска");
-
-        SceneManager.LoadScene(connectionSceneIndex);
-    }
-
-    // РУЧНОЕ ПОДКЛЮЧЕНИЕ
+    // Подключение вручную
     public void OnStartButton()
     {
-        if (IpText == null)
+        ip = IpText.text;
+
+        if (string.IsNullOrEmpty(ip) || ip == "127.0.0.1")
             return;
-
-        string address = IpText.text.Trim();
-
-        if (string.IsNullOrEmpty(address))
-        {
-            Debug.LogWarning($"{TAG} IP не введён");
-            return;
-        }
-
-        if (address == "127.0.0.1")
-        {
-            Debug.LogWarning($"{TAG} Нельзя использовать localhost");
-            return;
-        }
-
-        SavePlayerName();
-
-        if (ConnectionData.Instance != null)
-            ConnectionData.Instance.ServerAddress = address;
 
         AutoDiscoveryMode = false;
 
-        Debug.Log($"{TAG} Ручное подключение: {address}");
+        ConnectionData.Instance.PlayerName = playerName.text;
+        ConnectionData.Instance.ServerAddress = ip;
 
-        SceneManager.LoadScene(connectionSceneIndex);
+        Debug.Log("[CLIENT] Ручное подключение: " + ip);
+
+        SceneManager.LoadScene(1);
     }
 
-    public void OnSkinButtonClick(int id)
+    // Автоматическое подключение
+    public void OnAutoConnectButton()
     {
-        if (ConnectionData.Instance != null)
-            ConnectionData.Instance.Color = id;
+        AutoDiscoveryMode = true;
+        SceneManager.LoadScene(1);
+
+        ConnectionData.Instance.PlayerName = playerName.text;
+        //ConnectionData.Instance.ServerAddress = "";
+
+        Debug.Log("[CLIENT] Автоматический поиск");
+
+        
     }
 
-    public void OnEnterIpClick(string value)
+    public void OnSkinButtonClick(int SkinId)
     {
-        if (IpText != null)
-            IpText.text += value;
+        ConnectionData.Instance.Color = SkinId;
     }
 
-    public void OnClearIpClick()
+    public void OnEnterIpClick(string ButtonId)
     {
-        if (IpText != null)
-            IpText.text = "";
+        ip += ButtonId;
+        IpText.text = ip;
     }
 
     public void OnConnectionError()
     {
-        Debug.LogError($"{TAG} Ошибка подключения");
+        Debug.LogError("[CLIENT] Ошибка подключения");
     }
 }

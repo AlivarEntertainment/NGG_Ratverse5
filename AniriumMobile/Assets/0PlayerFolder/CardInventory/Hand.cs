@@ -74,7 +74,14 @@ public class Hand : MonoBehaviour
     {
         _cards.Add(card);
         card.hand = this;
-        yield return UpdateCardPositions();
+        if(IsOpen)
+        {
+             yield return UpdateCardPositions();
+        }
+        else
+        {
+            yield return CloseCardDeck();
+        }
     }
     public IEnumerator RemoveCard(Card card)
     {
