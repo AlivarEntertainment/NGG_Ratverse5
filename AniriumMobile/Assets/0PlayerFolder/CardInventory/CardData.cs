@@ -11,6 +11,7 @@ public class CardData : ScriptableObject
 
     [field: SerializeField] public Sprite Image { get; private set; }
     [field: SerializeField] public bool IsThowable { get; private set; }
+    [field: SerializeField] public bool IsPotionnn { get; private set; }
     [field: SerializeField] public CardData nextState { get; private set; }
 
     [field: SerializeField] public int[] CardId { get; private set; }

@@ -52,6 +52,10 @@ public class Card : NetworkBehaviour
     [SerializeField]private ItemTaker itemTaker;
     [SerializeField]private QuestTaker questTaker;
     Vector3 StartDragRotation;
+
+    [Header("Potions")]
+    public bool IsPotion;
+
     //Мышан лучая систр в мире
     public void Setup(CardData data, GameObject Original)
     {   
@@ -69,6 +73,7 @@ public class Card : NetworkBehaviour
              _useButton.SetActive(true);
              card_HealId = data.CardId[1];
         }
+        IsPotion = data.IsPotionnn;
     }
     public void Start()
     {
@@ -158,20 +163,52 @@ public class Card : NetworkBehaviour
         else //if(!InStayPos && !InChangePos && !InQuesterPos)
         {   
             Debug.Log("EvryBad");
-            if(transform.position.y > DropZone && InStayPos == false)
-            {   
-            
-                StartCoroutine(hand.RemoveCard(this));
-                hand.deckLayer.CardsInDeck.Remove(this);
-                DropAndCreate();
-                //hand.UpdateCardPositions();
-                Destroy(this.gameObject);
+            if(!IsPotion)
+            {
+                if(transform.position.y > DropZone && InStayPos == false)
+                {   
+                
+                    StartCoroutine(hand.RemoveCard(this));
+                    hand.deckLayer.CardsInDeck.Remove(this);
+                    DropAndCreate();
+                    //hand.UpdateCardPositions();
+                    Destroy(this.gameObject);
+                }
+                if(transform.position.y < DropZone)
+                {      
+                    transform.position = _dragStartPosition;
+                    transform.rotation = _dragStartRotation;
+                    _isAnyCardBeingDragged = false;
+                }
             }
-            if(transform.position.y < DropZone)
-            {      
-                transform.position = _dragStartPosition;
-                transform.rotation = _dragStartRotation;
-                _isAnyCardBeingDragged = false;
+            else
+            {
+                
+            
+                Vector2 potionPosition = transform.position;
+                Vector2 playerPosition = PlayerObj.transform.position;
+
+                PlayerMovement playerCreator =
+                    NetworkClient.localPlayer.GetComponent<PlayerMovement>();
+
+                WallSpawner wallSpawner =
+                    playerCreator.createFromPlayer.GetComponent<WallSpawner>();
+
+                if (wallSpawner != null)
+                {
+                    wallSpawner.CmdSpawnWall(potionPosition, playerPosition);
+
+                    StartCoroutine(hand.RemoveCard(this));
+                    hand.deckLayer.CardsInDeck.Remove(this);
+
+                    Destroy(gameObject);
+                }
+                else
+                {
+                    Debug.LogError("WallSpawner not found!");
+                }
+            
+
             }
         }
         //Debug.Log(DropZone);

@@ -53,6 +53,7 @@ public class Hand : MonoBehaviour
     }
     public void OpenMovement()
     {   
+        StopAllCoroutines();
         if(IsOpen)
         {   
             uIControlls.JoystickFix.gameObject.SetActive(true);

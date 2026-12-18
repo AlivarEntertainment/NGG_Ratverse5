@@ -3,7 +3,7 @@
     "m_SelectedProcess": {
         "deviceId": "bc4117507d75",
         "name": "com.AlivarEntertainment.Ratverse",
-        "processId": 11207,
+        "processId": 12201,
         "exited": false
     },
     "m_SelectedPriority": 1,
@@ -60,6 +60,12 @@
             "deviceId": "bc4117507d75",
             "name": "com.AlivarEntertainment.Ratverse",
             "processId": 11207,
+            "exited": false
+        },
+        {
+            "deviceId": "bc4117507d75",
+            "name": "com.AlivarEntertainment.Ratverse",
+            "processId": 12201,
             "exited": false
         },
         {

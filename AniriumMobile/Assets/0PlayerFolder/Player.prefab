@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 5759147818650469296}
   - component: {fileID: 837593479280923503}
   - component: {fileID: 7904370586652822790}
+  - component: {fileID: -3102575729030292684}
   - component: {fileID: 601130694419749956}
   - component: {fileID: 2714022833029943971}
   m_Layer: 0
@@ -252,7 +253,6 @@ MonoBehaviour:
   networkAnimator: {fileID: 0}
   facingRight: 1
   Travelling: 0
-  FishingRod: {fileID: 0}
   createFromPlayer: {fileID: 7904370586652822790}
 --- !u!114 &7904370586652822790
 MonoBehaviour:
@@ -283,6 +283,24 @@ MonoBehaviour:
   - {fileID: 9212490778844775007, guid: ebae49eea007e471881a2208a45087b9, type: 3}
   - {fileID: 9212490778844775007, guid: ced53311734c4475e8969db9efc183e4, type: 3}
   - {fileID: 9212490778844775007, guid: f2f1b79ed210640768150eedd4787170, type: 3}
+  - {fileID: 9212490778844775007, guid: b23abbf67c287427d935053c15a29a40, type: 3}
+--- !u!114 &-3102575729030292684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648742314916998888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea5504dc9f207415796c188fd645caec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  WallBlockPrefab: {fileID: 7692942102803051984, guid: e8547bda697784c83b5faba6b61f43ce, type: 3}
+  BlockSize: 2.5
 --- !u!114 &601130694419749956
 MonoBehaviour:
   m_ObjectHideFlags: 0

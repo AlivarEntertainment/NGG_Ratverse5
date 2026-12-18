@@ -16,5 +16,6 @@ MonoBehaviour:
   <Description>k__BackingField: "\u0417\u0435\u043B\u044C\u0435 \u0443\u0440\u043E\u043D\u0430!"
   <Image>k__BackingField: {fileID: 21300000, guid: 12f425dcf2eaf421188c43a4d3806ad6, type: 3}
   <IsThowable>k__BackingField: 0
+  <IsPotionnn>k__BackingField: 1
   <nextState>k__BackingField: {fileID: 0}
   <CardId>k__BackingField: 0700000000000000

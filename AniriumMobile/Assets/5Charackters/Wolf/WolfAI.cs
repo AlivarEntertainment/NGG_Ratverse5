@@ -50,6 +50,10 @@ public class WolfAI : NetworkBehaviour
     public float pathCheckInterval = 0.4f;
     public int   maxTargetAttempts = 20;
 
+    [Header("Столкновения со стенками")]
+    public float wallCollisionRadius = 0.6f;
+    public LayerMask wallLayer;
+
     // ══════════════════════════════════════════════
     //  BRAIN STATE (клиент-мозг)
     // ══════════════════════════════════════════════
@@ -127,8 +131,18 @@ public float knockbackDecay = 0f;
 
         if (srvHasCommand && srvSpeed > 0.01f)
         {
-            transform.position = Vector2.MoveTowards(
-                transform.position, srvTarget, srvSpeed * Time.deltaTime);
+            Vector2 currentPosition = transform.position;
+
+            Vector2 nextPosition = Vector2.MoveTowards(
+                currentPosition,
+                srvTarget,
+                srvSpeed * Time.deltaTime
+            );
+
+            transform.position = GetSafePosition(
+                currentPosition,
+                nextPosition
+            );
         }
 
         ServerCatchCheck();
@@ -523,5 +537,31 @@ public float knockbackDecay = 0f;
     private void OnSyncChillChanged(bool _, bool now)
     {
         if (animator != null) animator.SetBool("IsChill", now);
+    }
+
+    private Vector2 GetSafePosition(Vector2 currentPosition, Vector2 targetPosition)
+    {
+        Vector2 direction = targetPosition - currentPosition;
+        float distance = direction.magnitude;
+
+        if (distance <= 0.001f)
+            return currentPosition;
+
+        direction.Normalize();
+
+        RaycastHit2D hit = Physics2D.CircleCast(
+            currentPosition,
+            wallCollisionRadius,
+            direction,
+            distance,
+            wallLayer
+        );
+
+        if (hit.collider != null)
+        {
+            return hit.centroid + hit.normal * 0.02f;
+        }
+
+        return targetPosition;
     }
 }
