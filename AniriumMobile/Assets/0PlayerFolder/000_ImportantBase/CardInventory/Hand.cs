@@ -4,6 +4,8 @@ using System.Linq;
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.Splines;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
 public class Hand : MonoBehaviour
 {
@@ -21,56 +23,15 @@ public class Hand : MonoBehaviour
 
     [Header("Buttons")]
     public UIControlls uIControlls;
-    public GameObject DeckBut;
-    public GameObject MoveBut;
     public void OpenDeck()
-    {   
-        if(IsOpen)
-        {
-            Debug.Log("BAAAAAAAAAAAAAAAAD");
-            uIControlls.FixHand();
-        }
-        else
-        {
-            uIControlls.JoystickFix.gameObject.SetActive(false);
-            IsOpen = true;
-            DeckBut.gameObject.transform.DOScale(DeckBut.gameObject.transform.localScale.x * 1.3f, 0.5f);
-            MoveBut.gameObject.transform.DOScale(MoveBut.gameObject.transform.localScale.x / 1.3f, 0.5f);
-            StartCoroutine(UpdateCardPositions());
-            uIControlls.FixHand();
-        }
-       
-        /*if(IsOpen)
-        {
-            StartCoroutine(CloseCardDeck());
-            IsOpen = false;
-        }
-        else
-        {
-            StartCoroutine(UpdateCardPositions());
-            IsOpen = true;
-        }*/
+    {
+        StartCoroutine(UpdateCardPositions());
     }
-    public void OpenMovement()
-    {   
-        StopAllCoroutines();
-        if(IsOpen)
-        {   
-            uIControlls.JoystickFix.gameObject.SetActive(true);
-            IsOpen = false;
-            DeckBut.gameObject.transform.DOScale(DeckBut.gameObject.transform.localScale.x / 1.3f, 0.5f);
-            MoveBut.gameObject.transform.DOScale(MoveBut.gameObject.transform.localScale.x * 1.3f, 0.5f);
-            StartCoroutine(CloseCardDeck());
-            uIControlls.FixHand();
-            
-        }
-        else
-        {
-            Debug.Log("BAAAAAAAAAAAAAAAAD");
-            uIControlls.FixHand();
-        }
-        
+    public void CloseDeck()
+    {
+        StartCoroutine(CloseCardDeck());
     }
+    
     public IEnumerator AddCard(Card card)
     {
         _cards.Add(card);

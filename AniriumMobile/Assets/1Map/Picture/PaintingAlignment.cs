@@ -1,7 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine;
+using Mirror;
+using Cinemachine;
+using TMPro;
 public class PaintingAlignment : MonoBehaviour
 {
     [Header("Настройки инерции")]
@@ -16,6 +19,24 @@ public class PaintingAlignment : MonoBehaviour
 
     private float angularVelocity = 0f; // текущая угловая скорость
     private bool isPerfect = false;
+
+    [Header("Tuttorial + Beauty")]
+    public PlayerMovement PlayingPlayer;
+    public GameObject TuttorialZones;
+    public GameObject BestPos;
+    [Header("End Minigame")]
+    public EnterBabaYaga enterBabaYaga;
+    public QuestTaker questTaker;
+
+    public void Start()
+    {   
+        Debug.LogWarning("WantPlayer");
+        PlayingPlayer = NetworkClient.localPlayer.gameObject.GetComponent<PlayerMovement>();
+        PlayingPlayer._hand.uIControlls.gameObject.SetActive(false);
+        Debug.LogWarning("PlayerWasFound");
+        StartCoroutine(TuttorialActive());
+        BestPos.SetActive(false);
+    }
 
     void FixedUpdate()
     {
@@ -35,7 +56,8 @@ public class PaintingAlignment : MonoBehaviour
     {
         // Для мыши / тача
         if (Input.GetMouseButton(0)) // или Input.touchCount > 0
-        {
+        {   
+            TuttorialZones.SetActive(false);
             Vector2 inputPos = Input.mousePosition;
             float halfScreen = Screen.width / 2f;
 
@@ -82,8 +104,24 @@ public class PaintingAlignment : MonoBehaviour
             angularVelocity = 0f;
             transform.rotation = Quaternion.identity; // точно 0 градусов
             Debug.Log("Идеально°");
+            PlayingPlayer._hand.uIControlls.gameObject.SetActive(false);
+            StartCoroutine(EndMinigameEnum());
+
             /*if (statusText != null)
                 statusText.text = "Идеально!";*/
         }
+    }
+    IEnumerator TuttorialActive()
+    {
+        yield return new WaitForSeconds(1f);
+        TuttorialZones.SetActive(true);
+    }
+    IEnumerator EndMinigameEnum()
+    {   
+        BestPos.SetActive(true);
+        yield return new WaitForSeconds(1f);
+        PlayingPlayer._hand.uIControlls.gameObject.SetActive(true);
+        questTaker.OnMinigameDone(0);
+        enterBabaYaga.ExitBabaYaga();
     }
 }

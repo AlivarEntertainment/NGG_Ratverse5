@@ -3,7 +3,7 @@
     "m_SelectedProcess": {
         "deviceId": "bc4117507d75",
         "name": "com.AlivarEntertainment.Ratverse",
-        "processId": 12201,
+        "processId": 12250,
         "exited": false
     },
     "m_SelectedPriority": 1,
@@ -66,6 +66,30 @@
             "deviceId": "bc4117507d75",
             "name": "com.AlivarEntertainment.Ratverse",
             "processId": 12201,
+            "exited": false
+        },
+        {
+            "deviceId": "bc4117507d75",
+            "name": "com.AlivarEntertainment.Ratverse",
+            "processId": 14213,
+            "exited": false
+        },
+        {
+            "deviceId": "bc4117507d75",
+            "name": "com.AlivarEntertainment.Ratverse",
+            "processId": 24906,
+            "exited": false
+        },
+        {
+            "deviceId": "bc4117507d75",
+            "name": "com.AlivarEntertainment.Ratverse",
+            "processId": 10932,
+            "exited": false
+        },
+        {
+            "deviceId": "bc4117507d75",
+            "name": "com.AlivarEntertainment.Ratverse",
+            "processId": 12250,
             "exited": false
         },
         {

@@ -1,0 +1,662 @@
+fileFormatVersion: 2
+guid: 173095132e01a4e2fa597ed23f078188
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: bb1000e46de5c4bf38c65a3c65800626
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: French
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 378
+      y: 482
+      width: 390
+      height: 184
+    spriteID: 0e9fb48e1ba74421f8967bc49d86fefd
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 378, y: 482}
+    spritePosition: {x: 180, y: 340}
+  - name: NailEnd
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 378
+      y: 674
+      width: 416
+      height: 169
+    spriteID: 3b385d02d3a5a4c4ab75556607adb3f5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 378, y: 674}
+    spritePosition: {x: 160, y: 245}
+  - name: NailMain
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 378
+      y: 279
+      width: 424
+      height: 195
+    spriteID: 97b415a8ba9b5445982255faea32563d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 378, y: 279}
+    spritePosition: {x: 157, y: 331}
+  - name: Nail
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 378
+      y: 4
+      width: 406
+      height: 267
+    spriteID: a4965b74e48f14c20bdae8b410e5645c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 378, y: 4}
+    spritePosition: {x: 177, y: 396}
+  - name: Pyatka
+    originalName: 
+    pivot: {x: 0.4493774, y: 0.8038843}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1082
+      width: 330
+      height: 226
+    spriteID: 83ffc57725f244206b200d346966673b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1082}
+    spritePosition: {x: 246, y: 512}
+  - name: "\u041E\u0431\u044B\u0447\u043D\u044B\u0439 \u0441\u043B\u043E\u0439 31"
+    originalName: 
+    pivot: {x: 0.52666897, y: 0.9449216}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 540
+      width: 348
+      height: 534
+    spriteID: e00b1d6c6740646f99e301394ee352b6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 540}
+    spritePosition: {x: 193, y: 566}
+  - name: NailR
+    originalName: 
+    pivot: {x: 0.3676691, y: 0.8715401}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 917
+      y: 4
+      width: 73
+      height: 234
+    spriteID: a0168cf1c087c40dc9173ece9f421551
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 917, y: 4}
+    spritePosition: {x: 508, y: 301}
+  - name: FingerR
+    originalName: 
+    pivot: {x: 0.32851937, y: 0.74669427}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 810
+      y: 279
+      width: 169
+      height: 186
+    spriteID: 586c2b73e95a641a59c5902798c68638
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 810, y: 279}
+    spritePosition: {x: 414, y: 495}
+  - name: NailL
+    originalName: 
+    pivot: {x: 0.64448744, y: 0.82796437}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 792
+      y: 4
+      width: 117
+      height: 243
+    spriteID: 95c7fe5d32c624de980cba7fcdc78687
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 792, y: 4}
+    spritePosition: {x: 157, y: 266}
+  - name: FingerL
+    originalName: 
+    pivot: {x: 0.51490873, y: 0.7526708}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1316
+      width: 249
+      height: 191
+    spriteID: 9f93a831d747b4e6dab875e7ea39b358
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1316}
+    spritePosition: {x: 177, y: 452}
+  - name: Nail
+    originalName: 
+    pivot: {x: 0.5000003, y: 0.8350485}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1734
+      width: 80
+      height: 205
+    spriteID: 8ffb1fb01df7840b9b752ff1f45c2876
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1734}
+    spritePosition: {x: 359, y: 245}
+  - name: FingerM
+    originalName: 
+    pivot: {x: 0.49999964, y: 0.74631476}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1515
+      width: 128
+      height: 211
+    spriteID: ff6d90638276f4d198f01f36a4856784
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1515}
+    spritePosition: {x: 329, y: 413}
+  - name: "\u041E\u0431\u044B\u0447\u043D\u044B\u0439 \u0441\u043B\u043E\u0439 31"
+    originalName: 
+    pivot: {x: 0.5341875, y: 0.96507365}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 366
+      height: 528
+    spriteID: e7515dc1828134163a50e30fa8e80fd3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 182, y: 572}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings: []
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: "\u0413\u0440\u0443\u043F\u043F\u0430 16"
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 485dd7bf5d024456dbb6dd4b737fd758
+    layerID: 49
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: French
+    spriteName: French
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 0e9fb48e1ba74421f8967bc49d86fefd
+    layerID: 50
+    mosaicPosition: {x: 378, y: 482}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: "\u0413\u0440\u0443\u043F\u043F\u0430 17"
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: a8c7f2f7102bd409a8b707362167ac31
+    layerID: 45
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: "\u0413\u0440\u0443\u043F\u043F\u0430 14"
+    spriteName: 
+    isGroup: 1
+    parentIndex: 2
+    spriteID: f3e03ee426ebe4881a5f5860be0364a1
+    layerID: 44
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: "\u0413\u0440\u0443\u043F\u043F\u0430 27"
+    spriteName: 
+    isGroup: 1
+    parentIndex: 3
+    spriteID: 07a7b779c6e1f45c99b4274d7e38a162
+    layerID: 43
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: NailEnd
+    spriteName: NailEnd
+    isGroup: 0
+    parentIndex: 4
+    spriteID: 3b385d02d3a5a4c4ab75556607adb3f5
+    layerID: 51
+    mosaicPosition: {x: 378, y: 674}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: "\u0413\u0440\u0443\u043F\u043F\u0430 28"
+    spriteName: 
+    isGroup: 1
+    parentIndex: 3
+    spriteID: cebc9d9af7ec64ca48fff186468a1466
+    layerID: 39
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: NailMain
+    spriteName: NailMain
+    isGroup: 0
+    parentIndex: 6
+    spriteID: 97b415a8ba9b5445982255faea32563d
+    layerID: 52
+    mosaicPosition: {x: 378, y: 279}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: "\u0413\u0440\u0443\u043F\u043F\u0430 29"
+    spriteName: 
+    isGroup: 1
+    parentIndex: 2
+    spriteID: 11329b7862fe94136886d25f1a9f925e
+    layerID: 34
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Nail
+    spriteName: Nail
+    isGroup: 0
+    parentIndex: 8
+    spriteID: a4965b74e48f14c20bdae8b410e5645c
+    layerID: 53
+    mosaicPosition: {x: 378, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: "\u0413\u0440\u0443\u043F\u043F\u0430 30"
+    spriteName: 
+    isGroup: 1
+    parentIndex: 2
+    spriteID: 31b07b8798af4439c8819a225d158dcd
+    layerID: 29
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Pyatka
+    spriteName: Pyatka
+    isGroup: 0
+    parentIndex: 10
+    spriteID: 83ffc57725f244206b200d346966673b
+    layerID: 54
+    mosaicPosition: {x: 4, y: 1082}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: "\u041E\u0431\u044B\u0447\u043D\u044B\u0439 \u0441\u043B\u043E\u0439 31"
+    spriteName: "\u041E\u0431\u044B\u0447\u043D\u044B\u0439 \u0441\u043B\u043E\u0439
+      31"
+    isGroup: 0
+    parentIndex: 2
+    spriteID: e00b1d6c6740646f99e301394ee352b6
+    layerID: 55
+    mosaicPosition: {x: 4, y: 540}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: "\u0413\u0440\u0443\u043F\u043F\u0430 6"
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 3b16530394bd84dc0855e5fd9fc0090f
+    layerID: 20
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: "\u0413\u0440\u0443\u043F\u043F\u0430 3"
+    spriteName: 
+    isGroup: 1
+    parentIndex: 13
+    spriteID: 20eb51e57608c4e289266fafdf575ffa
+    layerID: 19
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: NailR
+    spriteName: NailR
+    isGroup: 0
+    parentIndex: 14
+    spriteID: a0168cf1c087c40dc9173ece9f421551
+    layerID: 18
+    mosaicPosition: {x: 917, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: FingerR
+    spriteName: FingerR
+    isGroup: 0
+    parentIndex: 14
+    spriteID: 586c2b73e95a641a59c5902798c68638
+    layerID: 17
+    mosaicPosition: {x: 810, y: 279}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: "\u0413\u0440\u0443\u043F\u043F\u0430 4"
+    spriteName: 
+    isGroup: 1
+    parentIndex: 13
+    spriteID: e5ff1b706adeb41629d94743f8d69071
+    layerID: 15
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: NailL
+    spriteName: NailL
+    isGroup: 0
+    parentIndex: 17
+    spriteID: 95c7fe5d32c624de980cba7fcdc78687
+    layerID: 14
+    mosaicPosition: {x: 792, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: FingerL
+    spriteName: FingerL
+    isGroup: 0
+    parentIndex: 17
+    spriteID: 9f93a831d747b4e6dab875e7ea39b358
+    layerID: 13
+    mosaicPosition: {x: 4, y: 1316}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: "\u0413\u0440\u0443\u043F\u043F\u0430 5"
+    spriteName: 
+    isGroup: 1
+    parentIndex: 13
+    spriteID: 9457fa505499a4ebc985f174ccba3f5a
+    layerID: 11
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Nail
+    spriteName: Nail
+    isGroup: 0
+    parentIndex: 20
+    spriteID: 8ffb1fb01df7840b9b752ff1f45c2876
+    layerID: 10
+    mosaicPosition: {x: 4, y: 1734}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: FingerM
+    spriteName: FingerM
+    isGroup: 0
+    parentIndex: 20
+    spriteID: ff6d90638276f4d198f01f36a4856784
+    layerID: 9
+    mosaicPosition: {x: 4, y: 1515}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: "\u041E\u0431\u044B\u0447\u043D\u044B\u0439 \u0441\u043B\u043E\u0439 31"
+    spriteName: "\u041E\u0431\u044B\u0447\u043D\u044B\u0439 \u0441\u043B\u043E\u0439
+      31"
+    isGroup: 0
+    parentIndex: -1
+    spriteID: e7515dc1828134163a50e30fa8e80fd3
+    layerID: 56
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []

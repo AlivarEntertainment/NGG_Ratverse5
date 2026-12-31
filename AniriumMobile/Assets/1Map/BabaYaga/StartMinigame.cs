@@ -23,6 +23,16 @@ public class EnterBabaYaga : MonoBehaviour
         MiniGame.SetActive(true);
         
     }
+    public void EnterButtonable()
+    {
+        Debug.Log("Enter");
+        PlayerCont = NetworkClient.localPlayer.gameObject.GetComponent<PlayerMovement>();
+        PlayerCont.gameObject.GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezePosition;
+        PlayerCont._hand.gameObject.SetActive(false);
+        PlayerCont.CanvasHead.JoystickFix.gameObject.SetActive(false);
+        PlayerCont.virtualCamera.enabled = false;
+        MiniGame.SetActive(true);
+    }
     public void ExitBabaYaga()
     {
         PlayerCont = NetworkClient.localPlayer.gameObject.GetComponent<PlayerMovement>();

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System;
 using UnityEngine;
 using Mirror;
 using Cinemachine;
@@ -36,6 +37,7 @@ public class ScissorsController : MonoBehaviour
     {   
         MoveVertical = true;
         PlayingPlayer = NetworkClient.localPlayer.gameObject.GetComponent<PlayerMovement>();
+        PlayingPlayer._hand.uIControlls.gameObject.SetActive(false);
         TargetPosition = UpTransform;
         SccisorsObject.transform.position = DownTransform.position;
         ChangeLeg();
@@ -98,7 +100,8 @@ public class ScissorsController : MonoBehaviour
         CurrentLeg++;
         if(CurrentLeg == Legs.Length)
         {
-            babaYaga.ExitBabaYaga();
+            
+            StartCoroutine(StopCutting());
             return;
         }
         virtualCamera.Follow = CameraPoses[CurrentLeg];
@@ -109,8 +112,15 @@ public class ScissorsController : MonoBehaviour
     }
     IEnumerator ChangeLegWaiter()
     {
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(3f);
         ChangeLeg();
         CanClick = true;
+    }
+    IEnumerator StopCutting()
+    {
+        yield return new WaitForSeconds(3f);
+        PlayingPlayer._hand.uIControlls.gameObject.SetActive(true);
+        babaYaga.questTaker.TargetPrice[1] = Int32.Parse(ScoreText.text);
+        babaYaga.ExitBabaYaga();
     }
 }

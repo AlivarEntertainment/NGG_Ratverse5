@@ -7,6 +7,8 @@ public class CutLevel : MonoBehaviour
     public GameObject[] NailsBellow;
     public int CutGooder;
     public ScissorsController Scissors;
+    public bool IsBest;
+    public GameObject French;
     public void OnTriggerEnter2D(Collider2D ScissorsOther)
     {
         if(ScissorsOther.gameObject.name == "ScissorsCutter")
@@ -17,6 +19,10 @@ public class CutLevel : MonoBehaviour
             {
                 Destroy(NailsBellow[i]);
                 
+            }
+            if(IsBest)
+            {
+                French.SetActive(true);
             }
         }
     }
